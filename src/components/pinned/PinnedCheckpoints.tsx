@@ -1,0 +1,39 @@
+"use client";
+
+import Link from "next/link";
+import Button from "@mui/material/Button";
+import Stack from "@mui/material/Stack";
+import { ROUTES } from "@/constants/navigation";
+import { usePreferences } from "@/hooks/usePreferences";
+import { Panel } from "@/components/layout/Layout.styles";
+import PageBanner from "@/components/layout/PageBanner";
+import EmptyState from "@/components/layout/EmptyState";
+
+export default function PinnedCheckpoints() {
+  const { messages } = usePreferences();
+
+  return (
+    <Stack spacing={{ xs: 2, md: 3 }}>
+      <PageBanner
+        title={messages.pinnedTitle}
+        description={messages.pinnedIntro}
+      />
+      <Panel variant="outlined">
+        <EmptyState
+          image="bookmark"
+          title={messages.noPins}
+          description={messages.noPinsHint}
+        >
+          <Button
+            component={Link}
+            href={ROUTES.home}
+            variant="contained"
+            disableElevation
+          >
+            {messages.backHome}
+          </Button>
+        </EmptyState>
+      </Panel>
+    </Stack>
+  );
+}
