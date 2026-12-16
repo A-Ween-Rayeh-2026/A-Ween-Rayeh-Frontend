@@ -17,7 +17,7 @@ export default function PreferenceGroup<Value extends string>({
 
   return (
     <Stack spacing={1}>
-      <Typography variant="subtitle1" component="h2">
+      <Typography variant="subtitle1" component="h3">
         {label}
       </Typography>
       <ToggleButtonGroup

@@ -1,0 +1,18 @@
+import BookmarkBorderRounded from "@mui/icons-material/BookmarkBorderRounded";
+import HomeRounded from "@mui/icons-material/HomeRounded";
+import SettingsOutlined from "@mui/icons-material/SettingsOutlined";
+
+export const ROUTES = {
+  home: "/",
+  pinned: "/pinned",
+  settings: "/settings",
+} as const;
+
+export const NAVIGATION = [
+  { key: "home", Icon: HomeRounded },
+  { key: "pinned", Icon: BookmarkBorderRounded },
+  { key: "settings", Icon: SettingsOutlined },
+] as const;
+
+export const BRAND_ICON = "/mark.svg";
+export const MAIN_CONTENT_ID = "main-content";
