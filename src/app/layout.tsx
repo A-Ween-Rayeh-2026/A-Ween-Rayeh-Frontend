@@ -1,14 +1,27 @@
 import type { Metadata } from "next";
+import "@fontsource-variable/noto-sans-arabic";
+import { DIRECTIONS } from "@/constants/preferences";
+import { messages } from "@/i18n";
+import { getPreferences } from "./getPreferences";
+import Providers from "./providers";
 
-export const metadata: Metadata = {
-  title: "A Ween Rayeh | ع وين رايح",
-  description: "متابعة أحوال الطرق والحواجز في فلسطين",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { locale } = await getPreferences();
+  const { title, description } = messages[locale];
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+  return { title, description };
+}
+
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const { locale, mode } = await getPreferences();
+
   return (
-    <html lang="ar" dir="rtl">
-      <body>{children}</body>
+    <html lang={locale} dir={DIRECTIONS[locale]}>
+      <body>
+        <Providers locale={locale} mode={mode}>
+          {children}
+        </Providers>
+      </body>
     </html>
   );
 }
