@@ -20,6 +20,21 @@ export const en: Messages = {
   updates: "Latest updates",
   noUpdates: "No updates available",
   noUpdatesHint: "A lack of updates doesn’t mean the road is clear.",
+  clearSearch: "Clear search",
+  searchDirectory: "Search for a city or checkpoint",
+  searchCheckpoint: "Search for a checkpoint",
+  cities: "Cities",
+  checkpoints: "Checkpoints",
+  allCheckpoints: "All checkpoints",
+  checkpointCount: (count) =>
+    `${count} ${count === 1 ? "checkpoint" : "checkpoints"}`,
+  searchCount: (cities, checkpoints) =>
+    `${cities} cities, ${checkpoints} checkpoints`,
+  noMatches: "No matches found",
+  noMatchesHint: "Try a different name in Arabic or English.",
+  noLocations: "There are no checkpoints listed for this city.",
+  directoryNote:
+    "This directory lists cities and checkpoints. Live traffic updates are currently unavailable.",
   guide: "Status guide",
   conditions: {
     open: { label: "Open", detail: "Traffic is moving normally." },

@@ -1,0 +1,321 @@
+[
+  {
+    "slug": "al-jalamah",
+    "name_ar": "حاجز الجلمة",
+    "name_en": "Al-Jalamah",
+    "cities": [
+      "jenin"
+    ]
+  },
+  {
+    "slug": "salem",
+    "name_ar": "حاجز سالم",
+    "name_en": "Salem",
+    "cities": [
+      "jenin"
+    ]
+  },
+  {
+    "slug": "barta-a",
+    "name_ar": "حاجز برطعة",
+    "name_en": "Barta'a",
+    "cities": [
+      "jenin"
+    ]
+  },
+  {
+    "slug": "dotan",
+    "name_ar": "حاجز دوتان",
+    "name_en": "Dotan",
+    "cities": [
+      "jenin"
+    ]
+  },
+  {
+    "slug": "tayasir",
+    "name_ar": "حاجز تياسير",
+    "name_en": "Tayasir",
+    "cities": [
+      "tubas"
+    ]
+  },
+  {
+    "slug": "al-hamra",
+    "name_ar": "حاجز الحمرا",
+    "name_en": "Al-Hamra",
+    "cities": [
+      "tubas",
+      "nablus"
+    ]
+  },
+  {
+    "slug": "anabta",
+    "name_ar": "حاجز عناب",
+    "name_en": "Anabta (Einav)",
+    "cities": [
+      "tulkarm",
+      "nablus"
+    ]
+  },
+  {
+    "slug": "shufa",
+    "name_ar": "حاجز شوفة",
+    "name_en": "Shufa",
+    "cities": [
+      "tulkarm"
+    ]
+  },
+  {
+    "slug": "shavei-shomron",
+    "name_ar": "حاجز شافي شمرون",
+    "name_en": "Shavei Shomron",
+    "cities": [
+      "nablus",
+      "jenin"
+    ]
+  },
+  {
+    "slug": "deir-sharaf",
+    "name_ar": "حاجز دير شرف",
+    "name_en": "Deir Sharaf",
+    "cities": [
+      "nablus",
+      "tulkarm"
+    ]
+  },
+  {
+    "slug": "huwara",
+    "name_ar": "حاجز حوارة",
+    "name_en": "Huwara",
+    "cities": [
+      "nablus"
+    ]
+  },
+  {
+    "slug": "beit-furik",
+    "name_ar": "حاجز بيت فوريك",
+    "name_en": "Beit Furik",
+    "cities": [
+      "nablus"
+    ]
+  },
+  {
+    "slug": "sarra",
+    "name_ar": "حاجز صرة",
+    "name_en": "Sarra",
+    "cities": [
+      "nablus"
+    ]
+  },
+  {
+    "slug": "al-murabbaa",
+    "name_ar": "حاجز المربعة",
+    "name_en": "Al-Murabba'a",
+    "cities": [
+      "nablus"
+    ]
+  },
+  {
+    "slug": "checkpoint-17",
+    "name_ar": "حاجز 17",
+    "name_en": "Checkpoint 17",
+    "cities": [
+      "nablus"
+    ]
+  },
+  {
+    "slug": "zaatara",
+    "name_ar": "حاجز زعترة",
+    "name_en": "Za'atara",
+    "cities": [
+      "nablus",
+      "ramallah",
+      "salfit"
+    ]
+  },
+  {
+    "slug": "maale-efrayim",
+    "name_ar": "حاجز معاليه أفرايم",
+    "name_en": "Ma'ale Efrayim",
+    "cities": [
+      "nablus",
+      "jericho"
+    ]
+  },
+  {
+    "slug": "eliyahu",
+    "name_ar": "معبر إلياهو",
+    "name_en": "Eliyahu",
+    "cities": [
+      "qalqilya"
+    ]
+  },
+  {
+    "slug": "atara",
+    "name_ar": "حاجز عطارة",
+    "name_en": "Atara",
+    "cities": [
+      "ramallah"
+    ]
+  },
+  {
+    "slug": "beit-el",
+    "name_ar": "حاجز بيت إيل (الدي سي أو)",
+    "name_en": "Beit El (DCO)",
+    "cities": [
+      "ramallah"
+    ]
+  },
+  {
+    "slug": "beitunia",
+    "name_ar": "حاجز بيتونيا",
+    "name_en": "Beitunia",
+    "cities": [
+      "ramallah"
+    ]
+  },
+  {
+    "slug": "qalandia",
+    "name_ar": "حاجز قلنديا",
+    "name_en": "Qalandia",
+    "cities": [
+      "ramallah",
+      "jerusalem"
+    ]
+  },
+  {
+    "slug": "jaba",
+    "name_ar": "حاجز جبع",
+    "name_en": "Jaba'",
+    "cities": [
+      "ramallah",
+      "jerusalem"
+    ]
+  },
+  {
+    "slug": "hizma",
+    "name_ar": "حاجز حزما",
+    "name_en": "Hizma",
+    "cities": [
+      "jerusalem",
+      "ramallah"
+    ]
+  },
+  {
+    "slug": "al-jib",
+    "name_ar": "حاجز الجيب",
+    "name_en": "Al-Jib",
+    "cities": [
+      "jerusalem"
+    ]
+  },
+  {
+    "slug": "shuafat",
+    "name_ar": "حاجز شعفاط",
+    "name_en": "Shu'afat",
+    "cities": [
+      "jerusalem"
+    ]
+  },
+  {
+    "slug": "al-zaim",
+    "name_ar": "حاجز الزعيم",
+    "name_en": "Al-Za'ayyem",
+    "cities": [
+      "jerusalem"
+    ]
+  },
+  {
+    "slug": "al-zaytoun",
+    "name_ar": "حاجز الزيتون",
+    "name_en": "Al-Zaytoun",
+    "cities": [
+      "jerusalem"
+    ]
+  },
+  {
+    "slug": "container",
+    "name_ar": "حاجز الكونتينر",
+    "name_en": "Container",
+    "cities": [
+      "bethlehem",
+      "jerusalem"
+    ]
+  },
+  {
+    "slug": "checkpoint-300",
+    "name_ar": "حاجز 300",
+    "name_en": "Checkpoint 300",
+    "cities": [
+      "bethlehem",
+      "jerusalem"
+    ]
+  },
+  {
+    "slug": "al-walaja",
+    "name_ar": "حاجز الولجة",
+    "name_en": "Al-Walaja",
+    "cities": [
+      "bethlehem",
+      "jerusalem"
+    ]
+  },
+  {
+    "slug": "tunnels",
+    "name_ar": "حاجز الأنفاق",
+    "name_en": "Tunnels",
+    "cities": [
+      "bethlehem",
+      "jerusalem"
+    ]
+  },
+  {
+    "slug": "jericho-east",
+    "name_ar": "حاجز شرق أريحا",
+    "name_en": "Jericho East",
+    "cities": [
+      "jericho"
+    ]
+  },
+  {
+    "slug": "jericho-south",
+    "name_ar": "حاجز جنوب أريحا",
+    "name_en": "Jericho South",
+    "cities": [
+      "jericho"
+    ]
+  },
+  {
+    "slug": "al-jaba",
+    "name_ar": "حاجز الجبعة",
+    "name_en": "Al-Jab'a",
+    "cities": [
+      "hebron",
+      "bethlehem"
+    ]
+  },
+  {
+    "slug": "tarqumiya",
+    "name_ar": "معبر ترقوميا",
+    "name_en": "Tarqumiya",
+    "cities": [
+      "hebron"
+    ]
+  },
+  {
+    "slug": "al-fahs",
+    "name_ar": "حاجز الفحص",
+    "name_en": "Al-Fahs",
+    "cities": [
+      "hebron"
+    ]
+  },
+  {
+    "slug": "checkpoint-56",
+    "name_ar": "حاجز 56",
+    "name_en": "Checkpoint 56",
+    "cities": [
+      "hebron"
+    ]
+  }
+]
