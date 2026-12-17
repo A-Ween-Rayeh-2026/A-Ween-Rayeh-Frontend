@@ -18,6 +18,25 @@ export const ar = {
   updates: "آخر التحديثات",
   noUpdates: "لا تتوفر تحديثات حاليًا",
   noUpdatesHint: "غياب التحديثات لا يعني أن الطريق سالك.",
+  clearSearch: "مسح البحث",
+  searchDirectory: "ابحث عن مدينة أو حاجز",
+  searchCheckpoint: "ابحث عن حاجز",
+  cities: "المدن",
+  checkpoints: "الحواجز",
+  allCheckpoints: "كل الحواجز",
+  checkpointCount: (count: number): string => {
+    if (count === 0) return "لا توجد حواجز";
+    if (count === 1) return "حاجز واحد";
+    if (count === 2) return "حاجزان";
+    return `${count} ${count <= 10 ? "حواجز" : "حاجزًا"}`;
+  },
+  searchCount: (cities: number, checkpoints: number) =>
+    `عدد المدن ${cities}، عدد الحواجز ${checkpoints}`,
+  noMatches: "ما لقينا نتائج",
+  noMatchesHint: "جرّب اسمًا آخر بالعربية أو الإنجليزية.",
+  noLocations: "لا توجد حواجز مسجّلة لهذه المدينة.",
+  directoryNote:
+    "هذا الدليل يعرض أسماء المدن والحواجز. ما في تحديثات مباشرة لحالة الطرق حاليًا.",
   guide: "دليل الحالات",
   conditions: {
     open: { label: "سالك", detail: "حركة السير طبيعية." },
