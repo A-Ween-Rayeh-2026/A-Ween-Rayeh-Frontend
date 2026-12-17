@@ -35,6 +35,18 @@ export const en: Messages = {
   noLocations: "There are no checkpoints listed for this city.",
   directoryNote:
     "This directory lists cities and checkpoints. Live traffic updates are currently unavailable.",
+  cityTitle: (name) => `${name} checkpoints`,
+  cityDescription: (name) =>
+    `Browse checkpoints linked to ${name} and search by name in Arabic or English.`,
+  cityNotFound: "City not found",
+  checkLink: "Check the city link",
+  chooseCity: "You can choose a city from the home page.",
+  cityError: "Unable to load this city",
+  loadingCity: "Loading checkpoints…",
+  retry: "Try again",
+  copyLink: "Copy link",
+  copyManually: "Copy this link manually",
+  linkCopied: "Link copied",
   guide: "Status guide",
   conditions: {
     open: { label: "Open", detail: "Traffic is moving normally." },

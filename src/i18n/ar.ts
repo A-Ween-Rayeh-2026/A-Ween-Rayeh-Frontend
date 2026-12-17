@@ -37,6 +37,18 @@ export const ar = {
   noLocations: "لا توجد حواجز مسجّلة لهذه المدينة.",
   directoryNote:
     "هذا الدليل يعرض أسماء المدن والحواجز. ما في تحديثات مباشرة لحالة الطرق حاليًا.",
+  cityTitle: (name: string) => `حواجز ${name}`,
+  cityDescription: (name: string) =>
+    `تصفّح الحواجز المرتبطة بمدينة ${name} وابحث عنها بالعربية أو الإنجليزية.`,
+  cityNotFound: "ما لقينا هاي المدينة",
+  checkLink: "تأكّد من رابط المدينة",
+  chooseCity: "بتقدر تختار مدينة من الصفحة الرئيسية.",
+  cityError: "تعذّر تحميل صفحة المدينة",
+  loadingCity: "جارٍ تحميل الحواجز…",
+  retry: "إعادة المحاولة",
+  copyLink: "نسخ الرابط",
+  copyManually: "انسخ الرابط يدويًا",
+  linkCopied: "تم نسخ الرابط",
   guide: "دليل الحالات",
   conditions: {
     open: { label: "سالك", detail: "حركة السير طبيعية." },
