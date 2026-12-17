@@ -1,19 +1,17 @@
 "use client";
 
-import Link from "next/link";
 import Grid from "@mui/material/Grid";
 import Stack from "@mui/material/Stack";
 import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
 import InfoOutlined from "@mui/icons-material/InfoOutlined";
-import HomeOutlined from "@mui/icons-material/HomeOutlined";
 import { usePreferences } from "@/hooks/usePreferences";
 import { useDirectorySearch } from "@/hooks/useDirectorySearch";
-import { ROUTES } from "@/constants/navigation";
 import { placeName } from "@/utils/directory";
 import type { DirectoryProps } from "@/types/directory";
 import { Panel } from "@/components/layout/Layout.styles";
 import EmptyState from "@/components/layout/EmptyState";
+import DirectoryActions from "@/components/directory/DirectoryActions";
 import CityGrid from "@/components/directory/CityGrid";
 import SearchBanner from "@/components/directory/SearchBanner";
 import CheckpointResults from "@/components/directory/CheckpointResults";
@@ -25,9 +23,8 @@ import StatusGuide from "./StatusGuide";
 
 export default function RoadOverview({ city, allCheckpoints }: DirectoryProps) {
   const { messages, locale } = usePreferences();
-  const { query, setQuery, term, matchedCities, matchedCheckpoints } =
+  const { query, setQuery, term, listOnly, matchedCities, matchedCheckpoints } =
     useDirectorySearch({ city, allCheckpoints });
-  const listOnly = Boolean(city || allCheckpoints);
   const title = city
     ? placeName(city, locale)
     : listOnly
@@ -48,17 +45,7 @@ export default function RoadOverview({ city, allCheckpoints }: DirectoryProps) {
       <Grid container spacing={{ xs: 2, md: 3 }}>
         <Grid size={{ xs: 12, md: 8 }}>
           <Stack spacing={2.5} useFlexGap>
-            {listOnly && (
-              <Stack direction="row">
-                <Button
-                  component={Link}
-                  href={ROUTES.home}
-                  startIcon={<HomeOutlined />}
-                >
-                  {messages.backHome}
-                </Button>
-              </Stack>
-            )}
+            {listOnly && <DirectoryActions city={city} />}
             <SearchAnnouncement role="status">
               {messages.searchCount(
                 matchedCities.length,
