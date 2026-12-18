@@ -1,23 +1,28 @@
 import assert from "node:assert/strict";
 import { getCityBySlug } from "@/services/citiesApi";
 import { getCheckpointBySlug, getCheckpoints } from "@/services/checkpointsApi";
-import type { CheckpointStatus } from "@/types/checkpoint";
+import { getDirectory, getDirectoryCity } from "@/services/directoryApi";
+import { isCheckpoint } from "@/utils/directoryValidation";
 
-function checkStatus(status: CheckpointStatus) {
-  assert.ok(status, "Missing checkpoint direction");
-  if (status.condition === "unknown") {
-    assert.equal(status.is_verified, null);
-    if (status.observed_at === null) return;
-  } else {
-    assert.ok(
-      ["open", "traffic", "heavy_traffic", "closed"].includes(status.condition),
-    );
-    assert.equal(typeof status.is_verified, "boolean");
-  }
-  assert.ok(
-    typeof status.observed_at === "string" &&
-      Number.isFinite(Date.parse(status.observed_at)),
-    "Invalid observation time",
+async function checkDirectory(slug: string) {
+  const city = await getDirectoryCity(slug);
+  assert.ok(city, "City not found");
+  const [all, filtered] = await Promise.all([
+    getDirectory(),
+    getDirectory({ citySlug: city.slug }),
+  ]);
+  const entry = all.cities.find((item) => item.slug === city.slug);
+  assert.ok(entry, "City is missing from the directory");
+  assert.equal(filtered.checkpoints.length, entry.count);
+  const expected = all.checkpoints.filter((item) =>
+    item.cities.some((place) => place.slug === city.slug),
+  );
+  assert.deepEqual(
+    filtered.checkpoints.map((item) => item.slug).sort(),
+    expected.map((item) => item.slug).sort(),
+  );
+  console.log(
+    `Directory check passed (${all.cities.length} cities, ${entry.count} checkpoints in ${city.slug})`,
   );
 }
 
@@ -27,10 +32,7 @@ async function checkCheckpoints() {
   assert.ok(item, "No checkpoints found. Check the seed data.");
   const checkpoint = await getCheckpointBySlug(item.slug);
   assert.equal(checkpoint.slug, item.slug);
-  assert.equal(checkpoint.type, "checkpoint");
-  assert.ok(checkpoint.name_ar && checkpoint.name_en);
-  checkStatus(checkpoint.entering);
-  checkStatus(checkpoint.leaving);
+  assert.ok(isCheckpoint(checkpoint), "Invalid checkpoint detail");
 
   const [linkedCity] = checkpoint.cities;
   assert.ok(linkedCity, "Expected a checkpoint linked to a city");
@@ -42,6 +44,7 @@ async function checkCheckpoints() {
   });
   assert.equal(matches.total, 1);
   assert.equal(matches.items[0]?.slug, item.slug);
+  await checkDirectory(process.argv[2] ?? city.slug);
   console.log(`Checkpoint API check passed (${page.total} checkpoints)`);
 }
 

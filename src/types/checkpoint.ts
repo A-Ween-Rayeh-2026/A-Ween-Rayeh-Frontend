@@ -1,3 +1,4 @@
+import type { KNOWN_CONDITIONS } from "@/constants/api";
 import type { City } from "./city";
 
 export type CheckpointCity = Pick<City, "slug" | "name_ar" | "name_en">;
@@ -9,7 +10,7 @@ export type CheckpointStatus =
       observed_at: string | null;
     }
   | {
-      condition: "open" | "traffic" | "heavy_traffic" | "closed";
+      condition: (typeof KNOWN_CONDITIONS)[number];
       is_verified: boolean;
       observed_at: string;
     };

@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "test:api": "node --import tsx --env-file=.env.example --test tests/apiClient.test.ts tests/citiesApi.test.ts tests/checkpointsApi.test.ts",
+    "test:api": "node --import tsx --env-file=.env.example --test tests/apiClient.test.ts tests/citiesApi.test.ts tests/checkpointsApi.test.ts tests/directoryApi.test.ts",
     "check:api": "node --import tsx --env-file=.env.local scripts/checkApi.ts",
     "check:checkpoints": "node --import tsx --env-file=.env.local scripts/checkCheckpoints.ts",
     "lint": "eslint"

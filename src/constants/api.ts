@@ -11,3 +11,10 @@ export const API_PATHS = {
   cities: "/cities",
   checkpoints: "/checkpoints",
 } as const;
+
+export const KNOWN_CONDITIONS = [
+  "open",
+  "traffic",
+  "heavy_traffic",
+  "closed",
+] as const;
