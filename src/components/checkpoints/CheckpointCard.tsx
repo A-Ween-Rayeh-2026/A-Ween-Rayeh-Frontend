@@ -1,0 +1,71 @@
+import PlaceOutlined from "@mui/icons-material/PlaceOutlined";
+import Grid from "@mui/material/Grid";
+import Stack from "@mui/material/Stack";
+import Typography from "@mui/material/Typography";
+import { DirectoryRow } from "@/components/directory/Directory.styles";
+import { CHECKPOINT_DIRECTIONS } from "@/constants/checkpointStatus";
+import { cityHref } from "@/constants/directory";
+import { usePreferences } from "@/hooks/usePreferences";
+import type { CheckpointCardProps } from "@/types/checkpointCard";
+import { placeName } from "@/utils/directory";
+import { Card, CityLink, CityLinks } from "./CheckpointCard.styles";
+import CheckpointDirection from "./CheckpointDirection";
+
+export default function CheckpointCard({
+  name,
+  cities,
+  selectedCity,
+  ...statuses
+}: CheckpointCardProps) {
+  const { locale } = usePreferences();
+
+  return (
+    <Card variant="outlined">
+      <Grid
+        container
+        component="article"
+        aria-label={name}
+        spacing={{ xs: 1.5, sm: 2 }}
+      >
+        <Grid size={{ xs: 12, sm: 4 }}>
+          <Stack component="header" spacing={0.75}>
+            <DirectoryRow direction="row" spacing={0.75} useFlexGap>
+              <PlaceOutlined color="primary" fontSize="small" />
+              <Typography variant="h6" component="h3">
+                {name}
+              </Typography>
+            </DirectoryRow>
+            {!!cities?.length && (
+              <CityLinks direction="row" useFlexGap>
+                {cities.map((city) =>
+                  city.slug === selectedCity ? (
+                    <Typography
+                      key={city.slug}
+                      color="text.secondary"
+                      component="span"
+                      variant="body2"
+                    >
+                      {placeName(city, locale)}
+                    </Typography>
+                  ) : (
+                    <CityLink key={city.slug} href={cityHref(city.slug)}>
+                      {placeName(city, locale)}
+                    </CityLink>
+                  ),
+                )}
+              </CityLinks>
+            )}
+          </Stack>
+        </Grid>
+        {CHECKPOINT_DIRECTIONS.map((direction) => (
+          <Grid key={direction.key} size={{ xs: 6, sm: 4 }}>
+            <CheckpointDirection
+              direction={direction}
+              status={statuses[direction.key]}
+            />
+          </Grid>
+        ))}
+      </Grid>
+    </Card>
+  );
+}

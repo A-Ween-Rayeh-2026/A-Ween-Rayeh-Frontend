@@ -47,6 +47,17 @@ export const en: Messages = {
   copyLink: "Copy link",
   copyManually: "Copy this link manually",
   linkCopied: "Link copied",
+  entering: "Entering",
+  leaving: "Leaving",
+  verified: "Verified",
+  unverified: "Unverified",
+  lastObservation: "Last update",
+  oldObservation: "Old report",
+  noObservation: "No updates",
+  sampleTitle: "Checkpoint card preview",
+  sampleHint:
+    "Fictional names and times for testing only. Do not use these examples for travel decisions.",
+  sampleName: (number) => `Sample checkpoint ${number}`,
   guide: "Status guide",
   conditions: {
     open: { label: "Open", detail: "Traffic is moving normally." },
