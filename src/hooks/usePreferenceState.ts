@@ -19,12 +19,17 @@ export function usePreferenceState({ locale, mode: initialMode }: Preferences) {
   const [mode, setMode] = useState(initialMode);
   const [isChangingLocale, startTransition] = useTransition();
   const activeLanguageRef = useRef<HTMLButtonElement>(null);
+  const languageShortcutRef = useRef<HTMLButtonElement>(null);
+  const changedFromShortcut = useRef(false);
   const previousLocale = useRef(locale);
 
   useEffect(() => {
     if (previousLocale.current === locale) return;
     previousLocale.current = locale;
-    activeLanguageRef.current?.focus({ preventScroll: true });
+    const target = changedFromShortcut.current
+      ? languageShortcutRef
+      : activeLanguageRef;
+    target.current?.focus({ preventScroll: true });
   }, [locale]);
 
   return useMemo<PreferencesContextValue>(
@@ -34,8 +39,11 @@ export function usePreferenceState({ locale, mode: initialMode }: Preferences) {
       messages: messages[locale],
       isChangingLocale,
       activeLanguageRef,
+      languageShortcutRef,
       changeLocale(next) {
         if (next === locale) return;
+        changedFromShortcut.current =
+          document.activeElement === languageShortcutRef.current;
         rememberPreference("locale", next);
         startTransition(() => router.refresh());
       },

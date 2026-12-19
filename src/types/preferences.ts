@@ -16,6 +16,7 @@ export type PreferencesContextValue = Preferences & {
   changeLocale: (locale: Locale) => void;
   changeMode: (mode: PaletteMode) => void;
   isChangingLocale: boolean;
+  languageShortcutRef: RefObject<HTMLButtonElement | null>;
   activeLanguageRef: RefObject<HTMLButtonElement | null>;
 };
 
