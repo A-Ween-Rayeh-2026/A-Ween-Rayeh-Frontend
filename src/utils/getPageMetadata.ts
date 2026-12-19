@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { messages } from "@/i18n";
 import type { PublicPage } from "@/types/navigation";
-import { getPreferences } from "../getPreferences";
+import { getPreferences } from "@/app/getPreferences";
 
 export async function getPageMetadata(
   page: Exclude<PublicPage, "home">,

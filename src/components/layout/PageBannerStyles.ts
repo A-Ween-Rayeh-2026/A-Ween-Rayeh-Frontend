@@ -1,14 +1,14 @@
-import Stack from "@mui/material/Stack";
+import Box from "@mui/material/Box";
 import { styled } from "@mui/material/styles";
 import { ARABIC, DARK, DIRECTIONS } from "@/constants/preferences";
 
 const hills = "/hills.svg";
 
-export const Banner = styled(Stack)(({ theme }) => ({
+export const Banner = styled(Box)(({ theme }) => ({
   position: "relative",
-  isolation: "isolate",
   overflow: "hidden",
-  justifyContent: "center",
+  display: "grid",
+  alignContent: "center",
   minHeight: theme.spacing(27),
   borderRadius: theme.spacing(3),
   backgroundColor: theme.palette.secondary.main,
@@ -17,7 +17,6 @@ export const Banner = styled(Stack)(({ theme }) => ({
   "&::before": {
     content: '""',
     position: "absolute",
-    zIndex: -1,
     insetBlock: 0,
     insetInlineEnd: 0,
     width: "61%",
@@ -37,16 +36,9 @@ export const Banner = styled(Stack)(({ theme }) => ({
     borderRadius: theme.spacing(2.25),
     "&::before": {
       width: "100%",
-      insetBlockStart: "auto",
-      height: "100%",
       backgroundPosition: "center bottom",
       maskImage: `linear-gradient(transparent, ${theme.palette.common.black})`,
       opacity: 0.3,
     },
   },
-}));
-
-export const BannerText = styled(Stack)(({ theme }) => ({
-  maxWidth: "51%",
-  [theme.breakpoints.down("sm")]: { maxWidth: "100%" },
 }));

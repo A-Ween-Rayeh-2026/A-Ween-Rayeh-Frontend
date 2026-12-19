@@ -3,14 +3,18 @@ import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { usePreferences } from "@/hooks/usePreferences";
 import type { PageBannerProps } from "@/types/navigation";
-import { Banner, BannerText } from "./PageBanner.styles";
+import { Banner } from "./PageBannerStyles";
 
 export default function PageBanner({ title, description }: PageBannerProps) {
   const { messages } = usePreferences();
 
   return (
     <Banner>
-      <BannerText spacing={1} useFlexGap>
+      <Stack
+        spacing={1}
+        useFlexGap
+        sx={{ position: "relative", maxWidth: { sm: "51%" } }}
+      >
         <Stack
           direction="row"
           spacing={0.5}
@@ -26,7 +30,7 @@ export default function PageBanner({ title, description }: PageBannerProps) {
           {title}
         </Typography>
         <Typography variant="body1">{description}</Typography>
-      </BannerText>
+      </Stack>
     </Banner>
   );
 }

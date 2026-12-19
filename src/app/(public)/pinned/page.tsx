@@ -1,5 +1,5 @@
 import PinnedCheckpoints from "@/components/pinned/PinnedCheckpoints";
-import { getPageMetadata } from "../getPageMetadata";
+import { getPageMetadata } from "@/utils/getPageMetadata";
 
 export function generateMetadata() {
   return getPageMetadata("pinned");

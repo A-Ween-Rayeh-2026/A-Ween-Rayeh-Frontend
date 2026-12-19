@@ -1,11 +1,11 @@
 "use client";
-
 import Grid from "@mui/material/Grid";
 import Stack from "@mui/material/Stack";
 import UpdateRounded from "@mui/icons-material/UpdateRounded";
 import { usePreferences } from "@/hooks/usePreferences";
 import PanelTitle from "@/components/layout/PanelTitle";
-import { Panel } from "@/components/layout/Layout.styles";
+import { Panel } from "@/components/layout/LayoutStyles";
+import MapOutlined from "@mui/icons-material/MapOutlined";
 import EmptyState from "@/components/layout/EmptyState";
 import PageBanner from "@/components/layout/PageBanner";
 import StatusGuide from "./StatusGuide";
@@ -22,7 +22,7 @@ export default function RoadOverview() {
             <Stack sx={{ minHeight: "100%" }}>
               <PanelTitle Icon={UpdateRounded} title={messages.updates} />
               <EmptyState
-                image="map"
+                Icon={MapOutlined}
                 title={messages.noUpdates}
                 description={messages.noUpdatesHint}
               />

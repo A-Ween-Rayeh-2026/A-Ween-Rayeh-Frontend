@@ -1,5 +1,4 @@
 "use client";
-
 import Grid from "@mui/material/Grid";
 import Stack from "@mui/material/Stack";
 import ToggleButton from "@mui/material/ToggleButton";
@@ -11,7 +10,7 @@ import { DARK, LANGUAGES, LIGHT } from "@/constants/preferences";
 import { usePreferences } from "@/hooks/usePreferences";
 import PageBanner from "@/components/layout/PageBanner";
 import PanelTitle from "@/components/layout/PanelTitle";
-import { Panel } from "@/components/layout/Layout.styles";
+import { Panel } from "@/components/layout/LayoutStyles";
 import PreferenceGroup from "./PreferenceGroup";
 
 const APPEARANCES = [
