@@ -4,7 +4,7 @@ import { BRAND_ICON } from "@/constants/navigation";
 import { DIRECTIONS } from "@/constants/preferences";
 import { messages } from "@/i18n";
 import { getPreferences } from "./getPreferences";
-import Providers from "./providers";
+import Providers from "@/providers/Providers";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { locale } = await getPreferences();

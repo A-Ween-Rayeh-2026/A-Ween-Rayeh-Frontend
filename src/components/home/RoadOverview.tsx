@@ -12,7 +12,8 @@ import { useDirectorySearch } from "@/hooks/useDirectorySearch";
 import { ROUTES } from "@/constants/navigation";
 import { placeName } from "@/utils/directory";
 import type { DirectoryProps } from "@/types/directory";
-import { Panel } from "@/components/layout/Layout.styles";
+import { Panel } from "@/components/layout/LayoutStyles";
+import MapOutlined from "@mui/icons-material/MapOutlined";
 import EmptyState from "@/components/layout/EmptyState";
 import CityGrid from "@/components/directory/CityGrid";
 import SearchBanner from "@/components/directory/SearchBanner";
@@ -74,7 +75,7 @@ export default function RoadOverview({ city, allCheckpoints }: DirectoryProps) {
             {!hasResults && (
               <Panel variant="outlined">
                 <EmptyState
-                  image="map"
+                  Icon={MapOutlined}
                   title={messages.noMatches}
                   description={
                     term ? messages.noMatchesHint : messages.noLocations

@@ -11,7 +11,7 @@ export type PageBannerProps = {
 export type EmptyStateProps = {
   title: string;
   description: string;
-  image: "map" | "bookmark";
+  Icon: SvgIconComponent;
 };
 
 export type PanelTitleProps = {

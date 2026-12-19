@@ -1,6 +1,6 @@
 import Stack from "@mui/material/Stack";
 import { styled } from "@mui/material/styles";
-import { Banner } from "@/components/layout/PageBanner.styles";
+import { Banner } from "@/components/layout/PageBannerStyles";
 
 export const CompactBanner = styled(Banner)(({ theme }) => ({
   minHeight: theme.spacing(21),
@@ -20,6 +20,7 @@ export const CompactBanner = styled(Banner)(({ theme }) => ({
 }));
 
 export const SearchContent = styled(Stack)(({ theme }) => ({
+  position: "relative",
   width: "49%",
   [theme.breakpoints.down("md")]: { width: "60%" },
   [theme.breakpoints.down("sm")]: { width: "100%" },

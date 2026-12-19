@@ -1,5 +1,5 @@
 import DisplayPreferences from "@/components/preferences/DisplayPreferences";
-import { getPageMetadata } from "../getPageMetadata";
+import { getPageMetadata } from "@/utils/getPageMetadata";
 
 export function generateMetadata() {
   return getPageMetadata("settings");

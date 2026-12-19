@@ -1,12 +1,12 @@
 "use client";
-
 import Link from "next/link";
 import Button from "@mui/material/Button";
 import Stack from "@mui/material/Stack";
 import { ROUTES } from "@/constants/navigation";
 import { usePreferences } from "@/hooks/usePreferences";
-import { Panel } from "@/components/layout/Layout.styles";
+import { Panel } from "@/components/layout/LayoutStyles";
 import PageBanner from "@/components/layout/PageBanner";
+import BookmarkBorderRounded from "@mui/icons-material/BookmarkBorderRounded";
 import EmptyState from "@/components/layout/EmptyState";
 
 export default function PinnedCheckpoints() {
@@ -20,7 +20,7 @@ export default function PinnedCheckpoints() {
       />
       <Panel variant="outlined">
         <EmptyState
-          image="bookmark"
+          Icon={BookmarkBorderRounded}
           title={messages.noPins}
           description={messages.noPinsHint}
         >

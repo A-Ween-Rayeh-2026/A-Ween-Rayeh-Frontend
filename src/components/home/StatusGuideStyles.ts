@@ -1,3 +1,4 @@
+import Box from "@mui/material/Box";
 import Accordion from "@mui/material/Accordion";
 import AccordionSummary, {
   accordionSummaryClasses,
@@ -23,7 +24,7 @@ export const Summary = styled(AccordionSummary)(({ theme }) => ({
   "&:hover": { color: theme.palette.primary.main },
 }));
 
-export const ConditionIcon = styled("span", {
+export const ConditionIcon = styled(Box, {
   shouldForwardProp: (prop) => prop !== "code",
 })<ConditionIconProps>(({ theme, code }) => {
   const color = conditionColors[theme.palette.mode][code];

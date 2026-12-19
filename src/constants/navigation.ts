@@ -16,3 +16,6 @@ export const NAVIGATION = [
 
 export const BRAND_ICON = "/mark.svg";
 export const MAIN_CONTENT_ID = "main-content";
+
+export const BOTTOM_BAR_HEIGHT =
+  "calc(4.5rem + env(safe-area-inset-bottom, 0px))";
