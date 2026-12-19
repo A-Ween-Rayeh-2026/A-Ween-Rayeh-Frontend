@@ -1,5 +1,4 @@
 "use client";
-
 import Container from "@mui/material/Container";
 import Grid from "@mui/material/Grid";
 import Stack from "@mui/material/Stack";
@@ -9,7 +8,7 @@ import LightModeRounded from "@mui/icons-material/LightModeRounded";
 import DarkModeRounded from "@mui/icons-material/DarkModeRounded";
 import { DARK, LANGUAGES, LIGHT } from "@/constants/preferences";
 import { usePreferences } from "@/hooks/usePreferences";
-import { Content, Page, Panel, Scenery } from "./DisplayPreferences.styles";
+import { Content, Page, Panel, Scenery } from "./DisplayPreferencesStyles";
 import PreferenceGroup from "./PreferenceGroup";
 
 const APPEARANCES = [

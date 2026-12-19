@@ -1,3 +1,4 @@
+import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
 import Stack from "@mui/material/Stack";
 import { styled } from "@mui/material/styles";
@@ -21,7 +22,7 @@ export const Content = styled(Stack)(({ theme }) => ({
 
 const hills = "/hills.svg";
 
-export const Scenery = styled("div")(({ theme }) => ({
+export const Scenery = styled(Box)(({ theme }) => ({
   aspectRatio: "3 / 1",
   backgroundImage: `url("${theme.palette.mode === DARK ? hills + "#night" : hills}")`,
   backgroundSize: "cover",
