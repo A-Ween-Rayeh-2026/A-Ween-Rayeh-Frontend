@@ -2,7 +2,7 @@
 import Link from "next/link";
 import Button from "@mui/material/Button";
 import Stack from "@mui/material/Stack";
-import { ROUTES } from "@/constants/navigation";
+import { allCheckpointsHref } from "@/constants/directory";
 import { usePreferences } from "@/hooks/usePreferences";
 import { Panel } from "@/components/layout/LayoutStyles";
 import PageBanner from "@/components/layout/PageBanner";
@@ -26,11 +26,11 @@ export default function PinnedCheckpoints() {
         >
           <Button
             component={Link}
-            href={ROUTES.home}
+            href={allCheckpointsHref}
             variant="contained"
             disableElevation
           >
-            {messages.backHome}
+            {messages.browseCheckpoints}
           </Button>
         </EmptyState>
       </Panel>
