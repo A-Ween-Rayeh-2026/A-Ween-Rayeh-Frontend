@@ -39,6 +39,7 @@ export default function ReportPhoto({ photo, disabled, select }: Props) {
         />
         {photo ? (
           <Button
+            type="button"
             disabled={disabled}
             color="error"
             startIcon={<DeleteOutlined />}
@@ -48,6 +49,7 @@ export default function ReportPhoto({ photo, disabled, select }: Props) {
           </Button>
         ) : (
           <Button
+            type="button"
             disabled={disabled}
             variant="outlined"
             startIcon={<AddPhotoAlternateOutlined />}

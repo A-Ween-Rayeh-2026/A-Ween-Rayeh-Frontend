@@ -4,10 +4,16 @@ import SettingsOutlined from "@mui/icons-material/SettingsOutlined";
 
 export const ROUTES = {
   home: "/",
+  reports: "/reports",
   nearby: "/nearby",
   pinned: "/pinned",
   settings: "/settings",
 } as const;
+
+export const reportsHref = (slug?: string) =>
+  slug
+    ? `${ROUTES.reports}?checkpoint=${encodeURIComponent(slug)}`
+    : ROUTES.reports;
 
 export const NAVIGATION = [
   { key: "home", Icon: HomeRounded },

@@ -9,6 +9,7 @@ export type CheckpointCardProps = Pick<
   onDetails?: () => void;
   name: string;
   distanceMeters?: number | null;
+  reportSlug?: string;
   cities?: PlaceName[];
   selectedCity?: string;
   slug?: string;

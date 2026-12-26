@@ -31,6 +31,9 @@ export default function ReportLocation({
     <Stack spacing={1}>
       <Autocomplete
         options={places}
+        openText={t.openList}
+        closeText={t.closeList}
+        clearText={t.clearPlace}
         value={value}
         disabled={disabled}
         loading={loading}

@@ -25,7 +25,9 @@ export default function ReportFields({
   return (
     <>
       <Stack spacing={1} role="group" aria-label={t.direction}>
-        <Typography variant="subtitle2">{t.direction}</Typography>
+        <Typography variant="subtitle2" component="span">
+          {t.direction}
+        </Typography>
         <Choices>
           {directionsFor(place).map((direction) => (
             <Button
@@ -42,7 +44,9 @@ export default function ReportFields({
         </Choices>
       </Stack>
       <Stack spacing={1} role="group" aria-label={t.condition}>
-        <Typography variant="subtitle2">{t.condition}</Typography>
+        <Typography variant="subtitle2" component="span">
+          {t.condition}
+        </Typography>
         <Choices>
           {REPORT_STATUSES.map(({ code, Icon }) => (
             <StatusChoice

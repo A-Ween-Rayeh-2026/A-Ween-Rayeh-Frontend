@@ -1,9 +1,9 @@
-import { REPORT_TIME_ZONE } from "@/constants/reports";
 import ReplyOutlined from "@mui/icons-material/ReplyOutlined";
 import Button from "@mui/material/Button";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { Badge } from "@/components/checkpoints/CheckpointCardStyles";
+import { REPORT_STATUSES, REPORT_TIME_ZONE } from "@/constants/reports";
 import { usePreferences } from "@/hooks/usePreferences";
 import type { CommunityReport } from "@/types/report";
 import { directionLabel } from "@/utils/reportLabels";
@@ -17,6 +17,9 @@ type Props = {
 export default function ReportEntry({ item, correct, disabled }: Props) {
   const { messages, locale } = usePreferences();
   const t = messages.report;
+  const Icon = REPORT_STATUSES.find(
+    ({ code }) => code === item.condition,
+  )?.Icon;
   const date = new Date(item.timestamp).toLocaleString(locale, {
     dateStyle: "medium",
     timeStyle: "short",
@@ -26,9 +29,10 @@ export default function ReportEntry({ item, correct, disabled }: Props) {
     <Stack spacing={1} component="article">
       <ReportRow>
         <Badge code={item.condition}>
+          {Icon && <Icon />}
           {messages.conditions[item.condition].label}
         </Badge>
-        <Typography variant="subtitle2">
+        <Typography variant="subtitle2" component="span">
           {directionLabel(messages, item.direction)}
         </Typography>
       </ReportRow>
@@ -41,11 +45,7 @@ export default function ReportEntry({ item, correct, disabled }: Props) {
         {item.sample?.[locale] ?? item.description}
       </ReportText>
       {item.photo && <Photo component="img" src={item.photo} alt={t.preview} />}
-      <Typography
-        variant="caption"
-        color="text.secondary"
-        suppressHydrationWarning
-      >
+      <Typography variant="caption" color="text.secondary">
         #{item.id} · {date}
       </Typography>
       <ReportRow>

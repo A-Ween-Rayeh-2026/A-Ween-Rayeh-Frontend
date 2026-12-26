@@ -24,5 +24,12 @@ export const REPORT_FAILURE = {
   tooFar: "tooFar",
   lowAccuracy: "lowAccuracy",
   unavailable: "unavailable",
-  failed: "failed",
 } as const;
+
+export const DUPLICATE_WINDOW_MS = 60_000;
+export const REPORT_WINDOW_MS = 10 * DUPLICATE_WINDOW_MS;
+export const MAX_REPORTS_PER_WINDOW = 5;
+export const EARTH_RADIUS_METERS = 6_371_000;
+export const DEGREES_PER_RADIAN = 180 / Math.PI;
+export const DEMO_CHECKPOINT = "demo:olive";
+export const DEMO_ROAD = "demo:valley";
