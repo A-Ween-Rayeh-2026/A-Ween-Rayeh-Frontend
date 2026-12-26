@@ -1,37 +1,41 @@
 "use client";
-
+import Link from "@mui/material/Link";
 import Grid from "@mui/material/Grid";
 import Stack from "@mui/material/Stack";
 import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
+import RefreshRounded from "@mui/icons-material/RefreshRounded";
 import InfoOutlined from "@mui/icons-material/InfoOutlined";
 import { usePreferences } from "@/hooks/usePreferences";
 import { useDirectorySearch } from "@/hooks/useDirectorySearch";
 import { placeName } from "@/utils/directory";
 import type { DirectoryProps } from "@/types/directory";
-import { Panel } from "@/components/layout/LayoutStyles";
-import MapOutlined from "@mui/icons-material/MapOutlined";
-import EmptyState from "@/components/layout/EmptyState";
+import DirectoryError from "@/components/directory/DirectoryError";
+import LoadingCity from "@/components/directory/LoadingCity";
 import DirectoryActions from "@/components/directory/DirectoryActions";
-import CityGrid from "@/components/directory/CityGrid";
+import DirectoryResults from "@/components/directory/DirectoryResults";
 import SearchBanner from "@/components/directory/SearchBanner";
-import CheckpointResults from "@/components/directory/CheckpointResults";
-import {
-  DirectoryNote,
-  SearchAnnouncement,
-} from "@/components/directory/DirectoryStyles";
+import { DirectoryNote } from "@/components/directory/DirectoryStyles";
 import StatusGuide from "./StatusGuide";
 
 export default function RoadOverview({ city, allCheckpoints }: DirectoryProps) {
   const { messages, locale } = usePreferences();
-  const { query, setQuery, term, listOnly, matchedCities, matchedCheckpoints } =
-    useDirectorySearch({ city, allCheckpoints });
+  const {
+    query,
+    setQuery,
+    term,
+    listOnly,
+    matchedCities,
+    matchedCheckpoints,
+    status,
+    refresh,
+    total,
+  } = useDirectorySearch({ city, allCheckpoints });
   const title = city
     ? placeName(city, locale)
     : listOnly
       ? messages.allCheckpoints
       : messages.overview;
-  const hasResults = matchedCities.length + matchedCheckpoints.length > 0;
 
   return (
     <Stack spacing={{ xs: 2, md: 3 }}>
@@ -47,34 +51,17 @@ export default function RoadOverview({ city, allCheckpoints }: DirectoryProps) {
         <Grid size={{ xs: 12, md: 8 }}>
           <Stack spacing={2.5} useFlexGap>
             {listOnly && <DirectoryActions city={city} />}
-            <SearchAnnouncement role="status">
-              {messages.searchCount(
-                matchedCities.length,
-                matchedCheckpoints.length,
-              )}
-            </SearchAnnouncement>
-            {!!matchedCities.length && (
-              <CityGrid cities={matchedCities} showAll={!term} />
-            )}
-            {!!matchedCheckpoints.length && (
-              <CheckpointResults checkpoints={matchedCheckpoints} city={city} />
-            )}
-            {!hasResults && (
-              <Panel variant="outlined">
-                <EmptyState
-                  Icon={MapOutlined}
-                  title={messages.noMatches}
-                  description={
-                    term ? messages.noMatchesHint : messages.noLocations
-                  }
-                >
-                  {query && (
-                    <Button variant="outlined" onClick={() => setQuery("")}>
-                      {messages.clearSearch}
-                    </Button>
-                  )}
-                </EmptyState>
-              </Panel>
+            {status === "loading" && <LoadingCity />}
+            {status === "error" && <DirectoryError list retry={refresh} />}
+            {status === "ready" && (
+              <DirectoryResults
+                city={city}
+                cities={matchedCities}
+                checkpoints={matchedCheckpoints}
+                total={total}
+                term={term}
+                onClear={() => setQuery("")}
+              />
             )}
           </Stack>
         </Grid>
@@ -85,6 +72,19 @@ export default function RoadOverview({ city, allCheckpoints }: DirectoryProps) {
               <InfoOutlined fontSize="small" />
               <Typography variant="body2">{messages.directoryNote}</Typography>
             </DirectoryNote>
+            <Link
+              href="https://www.openstreetmap.org/copyright"
+              variant="caption"
+              color="text.secondary"
+              dir="ltr"
+            >
+              © OpenStreetMap contributors
+            </Link>
+            {status === "ready" && (
+              <Button startIcon={<RefreshRounded />} onClick={refresh}>
+                {messages.refreshDirectory}
+              </Button>
+            )}
           </Stack>
         </Grid>
       </Grid>
