@@ -1,3 +1,5 @@
+import { useState } from "react";
+import CheckpointDetails from "@/components/checkpoints/CheckpointDetails";
 import Stack from "@mui/material/Stack";
 import CheckpointCard from "@/components/checkpoints/CheckpointCard";
 import { usePreferences } from "@/hooks/usePreferences";
@@ -9,12 +11,14 @@ export default function CheckpointList({
   city,
 }: CheckpointListProps) {
   const { locale } = usePreferences();
+  const [slug, setSlug] = useState("");
 
   return (
     <Stack spacing={1.5}>
       {checkpoints.map((item) => (
         <CheckpointCard
           key={item.slug}
+          onDetails={() => setSlug(item.slug)}
           name={placeName(item, locale)}
           cities={item.cities}
           selectedCity={city?.slug}
@@ -22,6 +26,7 @@ export default function CheckpointList({
           leaving={item.leaving}
         />
       ))}
+      {slug && <CheckpointDetails slug={slug} onClose={() => setSlug("")} />}
     </Stack>
   );
 }

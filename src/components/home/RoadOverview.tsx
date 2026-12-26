@@ -1,4 +1,8 @@
 "use client";
+
+import dynamic from "next/dynamic";
+import { useState } from "react";
+import DirectoryView from "@/components/directory/DirectoryView";
 import Link from "@mui/material/Link";
 import Grid from "@mui/material/Grid";
 import Stack from "@mui/material/Stack";
@@ -22,13 +26,20 @@ import SearchBanner from "@/components/directory/SearchBanner";
 import { DirectoryNote } from "@/components/directory/DirectoryStyles";
 import StatusGuide from "./StatusGuide";
 
+const CheckpointMap = dynamic(
+  () => import("@/components/directory/CheckpointMap"),
+  { ssr: false, loading: LoadingCity },
+);
+
 export default function RoadOverview({ city, allCheckpoints }: DirectoryProps) {
+  const [map, setMap] = useState(false);
   const { messages, locale } = usePreferences();
   const {
     query,
     setQuery,
     term,
     listOnly,
+    markers,
     matchedCities,
     matchedCheckpoints,
     status,
@@ -55,11 +66,15 @@ export default function RoadOverview({ city, allCheckpoints }: DirectoryProps) {
         <Grid size={{ xs: 12, md: 8 }}>
           <Stack spacing={2.5} useFlexGap>
             {listOnly && <DirectoryActions city={city} />}
+            <DirectoryView map={map} onChange={setMap} />
             {status === DIRECTORY_STATUS.loading && <LoadingCity />}
             {status === DIRECTORY_STATUS.error && (
               <DirectoryError list retry={refresh} />
             )}
-            {status === DIRECTORY_STATUS.ready && (
+            {status === DIRECTORY_STATUS.ready && map && markers.length > 0 && (
+              <CheckpointMap items={markers} />
+            )}
+            {status === DIRECTORY_STATUS.ready && (!map || !markers.length) && (
               <DirectoryResults
                 city={city}
                 cities={matchedCities}

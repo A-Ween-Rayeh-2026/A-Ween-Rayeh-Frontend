@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { mapLocations } from "@/utils/mapLocations";
+import { useMemo, useState } from "react";
 import { DIRECTORY_STATUS } from "@/constants/directory";
 import { normalizeSearch, searchPlaces } from "@/utils/directory";
 import type { DirectoryProps } from "@/types/directory";
@@ -21,7 +22,13 @@ export function useDirectorySearch({ city, allCheckpoints }: DirectoryProps) {
       ? searchPlaces(data.checkpoints, term, locale)
       : [];
 
+  const markers = useMemo(
+    () => mapLocations(data?.checkpoints ?? [], term),
+    [data, term],
+  );
+
   return {
+    markers,
     query,
     setQuery,
     term,
