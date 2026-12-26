@@ -1,3 +1,4 @@
+import type { DIRECTORY_STATUS } from "@/constants/directory";
 import type { CheckpointCity } from "./checkpoint";
 import type { DirectoryData } from "./directoryApi";
 
@@ -11,9 +12,9 @@ export type DirectoryProps = {
 };
 
 export type DirectoryState =
-  | { status: "loading" }
-  | { status: "error" }
-  | { status: "ready"; data: DirectoryData };
+  | { status: typeof DIRECTORY_STATUS.loading }
+  | { status: typeof DIRECTORY_STATUS.error }
+  | { status: typeof DIRECTORY_STATUS.ready; data: DirectoryData };
 
 export type SearchFieldProps = {
   value: string;

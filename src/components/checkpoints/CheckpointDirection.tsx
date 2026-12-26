@@ -4,7 +4,7 @@ import { NO_STATUS } from "@/constants/checkpointStatus";
 import { CONDITIONS } from "@/constants/conditions";
 import { usePreferences } from "@/hooks/usePreferences";
 import type { DirectionProps } from "@/types/checkpointCard";
-import { Badge, Direction } from "./CheckpointCard.styles";
+import { Badge, Direction } from "./CheckpointCardStyles";
 import ObservationTime from "./ObservationTime";
 
 export default function CheckpointDirection({

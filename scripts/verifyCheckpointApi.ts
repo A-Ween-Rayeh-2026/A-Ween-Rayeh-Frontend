@@ -26,7 +26,7 @@ async function checkDirectory(slug: string) {
   );
 }
 
-async function checkCheckpoints() {
+async function verifyCheckpointApi() {
   const page = await getCheckpoints({ limit: 1 });
   const [item] = page.items;
   assert.ok(item, "No checkpoints found. Check the seed data.");
@@ -48,7 +48,7 @@ async function checkCheckpoints() {
   console.log(`Checkpoint API check passed (${page.total} checkpoints)`);
 }
 
-checkCheckpoints().catch((error: unknown) => {
+verifyCheckpointApi().catch((error: unknown) => {
   console.error(
     "Checkpoint API check failed:",
     error instanceof Error ? error.message : "Unknown error",

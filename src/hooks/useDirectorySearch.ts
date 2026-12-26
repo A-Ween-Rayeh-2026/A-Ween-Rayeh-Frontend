@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { DIRECTORY_STATUS } from "@/constants/directory";
 import { normalizeSearch, searchPlaces } from "@/utils/directory";
 import type { DirectoryProps } from "@/types/directory";
 import { useDirectory } from "./useDirectory";
@@ -11,7 +12,7 @@ export function useDirectorySearch({ city, allCheckpoints }: DirectoryProps) {
     citySlug: city?.slug,
     allCheckpoints,
   });
-  const data = state.status === "ready" ? state.data : undefined;
+  const data = state.status === DIRECTORY_STATUS.ready ? state.data : undefined;
   const term = normalizeSearch(query);
   const listOnly = Boolean(city || allCheckpoints);
   const matchedCities = data ? searchPlaces(data.cities, term, locale) : [];
