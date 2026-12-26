@@ -13,7 +13,6 @@ import { Banner } from "@/components/layout/PageBannerStyles";
 import { ADMIN_LOGIN } from "@/constants/admin";
 import { ROUTES } from "@/constants/navigation";
 import { usePreferences } from "@/hooks/usePreferences";
-import { adminMessages } from "@/i18n/admin";
 import { signOut } from "@/services/adminApi";
 
 type Props = {
@@ -22,8 +21,8 @@ type Props = {
 };
 
 export default function AdminOverview({ email, totals }: Props) {
-  const { locale } = usePreferences();
-  const t = adminMessages[locale];
+  const { messages } = usePreferences();
+  const t = messages.admin;
   const [pending, setPending] = useState(false);
   const [failed, setFailed] = useState(false);
   async function logout() {

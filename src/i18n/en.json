@@ -89,5 +89,30 @@
   "backHome": "Back to home",
   "settingsIntro": "Choose your preferred language and appearance.",
   "display": "Language and appearance",
-  "autoSave": "Your preferences are saved automatically on this device."
+  "autoSave": "Your preferences are saved automatically on this device.",
+  "admin": {
+    "login": "Admin sign-in",
+    "intro": "Use your administrator account to continue.",
+    "email": "Email address",
+    "password": "Password",
+    "show": "Show password",
+    "hide": "Hide password",
+    "submit": "Sign in",
+    "invalid": "Enter a valid email address and password.",
+    "incorrect": "The email or password is incorrect.",
+    "limited": "Too many attempts. Please try again later.",
+    "disabled": "This account is disabled.",
+    "forbidden": "Sign-in is blocked for this site. Check the allowed origins.",
+    "unavailable": "Couldn’t contact the server. Please try again.",
+    "retry": "Try again",
+    "verify": "We couldn’t verify your session.",
+    "home": "Back to home",
+    "dashboard": "Admin dashboard",
+    "logout": "Sign out",
+    "failedLogout": "Sign-out failed. Please try again before leaving.",
+    "directory": "Directory overview",
+    "noData": "Couldn’t load directory totals.",
+    "cities": "Cities",
+    "checkpoints": "Checkpoints"
+  }
 }

@@ -3,11 +3,10 @@ import Alert from "@mui/material/Alert";
 import Container from "@mui/material/Container";
 import Button from "@mui/material/Button";
 import { usePreferences } from "@/hooks/usePreferences";
-import { adminMessages } from "@/i18n/admin";
 
 export default function SessionError() {
-  const { locale } = usePreferences();
-  const t = adminMessages[locale];
+  const { messages } = usePreferences();
+  const t = messages.admin;
   return (
     <Container maxWidth="sm" sx={{ py: 5 }}>
       <Alert
