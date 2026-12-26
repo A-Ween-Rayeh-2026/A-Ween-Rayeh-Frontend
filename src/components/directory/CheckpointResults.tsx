@@ -4,7 +4,7 @@ import { Panel } from "@/components/layout/LayoutStyles";
 import { usePreferences } from "@/hooks/usePreferences";
 import type { CheckpointListProps } from "@/types/directory";
 import CheckpointList from "./CheckpointList";
-import { DirectoryRow, ResultCount } from "./Directory.styles";
+import { DirectoryRow, ResultCount } from "./DirectoryStyles";
 
 export default function CheckpointResults(props: CheckpointListProps) {
   const { messages } = usePreferences();

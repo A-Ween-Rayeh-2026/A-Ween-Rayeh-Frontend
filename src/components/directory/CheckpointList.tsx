@@ -8,7 +8,7 @@ import { linkedCities } from "@/data/directory";
 import { usePreferences } from "@/hooks/usePreferences";
 import type { CheckpointListProps } from "@/types/directory";
 import { placeName } from "@/utils/directory";
-import { DirectoryRow, LocationRow } from "./Directory.styles";
+import { DirectoryRow, LocationRow } from "./DirectoryStyles";
 
 export default function CheckpointList({
   checkpoints,

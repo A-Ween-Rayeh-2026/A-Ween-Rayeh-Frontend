@@ -1,10 +1,10 @@
 import type { RefObject } from "react";
 import type { PaletteMode } from "@mui/material";
 import type { DIRECTIONS } from "@/constants/preferences";
-import type { ar } from "@/i18n/ar";
+import type { messages } from "@/i18n";
 
 export type Locale = keyof typeof DIRECTIONS;
-export type Messages = typeof ar;
+export type Messages = (typeof messages)[Locale];
 
 export type Preferences = {
   locale: Locale;

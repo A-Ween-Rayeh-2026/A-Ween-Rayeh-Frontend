@@ -1,3 +1,4 @@
+export const ESCAPE_KEY = "Escape";
 export const DIACRITICS_AND_TATWEEL = /[\p{M}ـ]/gu;
 export const ALEF_MAQSURA = /ى/g;
 export const TA_MARBUTA = /ة/g;

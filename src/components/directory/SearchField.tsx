@@ -1,11 +1,12 @@
 import { DIRECTIONS } from "@/constants/preferences";
+import { ESCAPE_KEY } from "@/constants/search";
 import { useRef } from "react";
 import CloseRounded from "@mui/icons-material/CloseRounded";
 import SearchRounded from "@mui/icons-material/SearchRounded";
 import IconButton from "@mui/material/IconButton";
 import { usePreferences } from "@/hooks/usePreferences";
 import type { SearchFieldProps } from "@/types/directory";
-import { SearchBox, QueryInput } from "./SearchField.styles";
+import { SearchBox, QueryInput } from "./SearchFieldStyles";
 
 export default function SearchField({
   value,
@@ -35,7 +36,7 @@ export default function SearchField({
         value={value}
         onChange={(event) => onChange(event.target.value)}
         onKeyDown={(event) => {
-          if (event.key === "Escape" && value) clearSearch();
+          if (event.key === ESCAPE_KEY && value) clearSearch();
         }}
       />
       {value && (

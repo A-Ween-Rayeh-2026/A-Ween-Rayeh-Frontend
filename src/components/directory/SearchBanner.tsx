@@ -1,7 +1,7 @@
 import Typography from "@mui/material/Typography";
 import type { SearchBannerProps } from "@/types/directory";
 import SearchField from "./SearchField";
-import { CompactBanner, SearchContent } from "./SearchBanner.styles";
+import { CompactBanner, SearchContent } from "./SearchBannerStyles";
 
 export default function SearchBanner({ title, ...field }: SearchBannerProps) {
   return (

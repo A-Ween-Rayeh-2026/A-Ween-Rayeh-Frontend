@@ -21,7 +21,7 @@ import CheckpointResults from "@/components/directory/CheckpointResults";
 import {
   DirectoryNote,
   SearchAnnouncement,
-} from "@/components/directory/Directory.styles";
+} from "@/components/directory/DirectoryStyles";
 import StatusGuide from "./StatusGuide";
 
 export default function RoadOverview({ city, allCheckpoints }: DirectoryProps) {

@@ -9,7 +9,7 @@ import { checkpoints } from "@/data/directory";
 import { usePreferences } from "@/hooks/usePreferences";
 import { placeName } from "@/utils/directory";
 import type { CityGridProps, CityTileProps } from "@/types/directory";
-import { DirectoryRow, ResultCount, Tile } from "./Directory.styles";
+import { DirectoryRow, ResultCount, Tile } from "./DirectoryStyles";
 import CityMark from "./CityMark";
 
 function CityTile({ city }: CityTileProps) {

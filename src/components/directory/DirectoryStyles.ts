@@ -1,4 +1,4 @@
-import SvgIcon from "@mui/material/SvgIcon";
+import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import Link from "next/link";
 import Stack from "@mui/material/Stack";
@@ -6,10 +6,22 @@ import { styled } from "@mui/material/styles";
 
 export const DirectoryRow = styled(Stack)({ alignItems: "center" });
 
-export const CityArtwork = styled(SvgIcon)(({ theme }) => ({
-  width: theme.spacing(8),
-  height: "auto",
-  "--sun": theme.palette.warning.main,
+export const CityArtwork = styled(Box)(({ theme }) => ({
+  display: "grid",
+  placeItems: "center",
+  flexShrink: 0,
+  width: theme.spacing(6),
+  maxWidth: "36%",
+  aspectRatio: "1",
+  borderRadius: "50%",
+  fontSize: theme.spacing(3.5),
+  color: theme.palette.primary.main,
+  backgroundColor: theme.alpha(theme.palette.primary.main, 0.08),
+  [theme.breakpoints.down("sm")]: {
+    width: theme.spacing(5),
+    fontSize: theme.spacing(3),
+  },
+  [theme.breakpoints.down(380)]: { maxWidth: "30%" },
 }));
 
 export const SearchAnnouncement = styled(Typography)({
@@ -41,7 +53,7 @@ export const Tile = styled(Link)(({ theme }) => ({
     borderColor: theme.palette.primary.main,
     backgroundColor: theme.alpha(theme.palette.primary.main, 0.05),
   },
-  "& svg": {
+  "& > .MuiSvgIcon-root": {
     flexShrink: 0,
     color: theme.palette.primary.main,
     maxWidth: "36%",
@@ -64,11 +76,11 @@ export const Tile = styled(Link)(({ theme }) => ({
   },
   [theme.breakpoints.down(380)]: {
     "& strong": { ...theme.typography.subtitle2 },
-    "& svg": { maxWidth: "30%" },
+    "& > .MuiSvgIcon-root": { maxWidth: "30%" },
   },
 }));
 
-export const ResultCount = styled("span")(({ theme }) => ({
+export const ResultCount = styled(Typography)(({ theme }) => ({
   ...theme.typography.subtitle2,
   color: theme.palette.primary.main,
   backgroundColor: theme.alpha(theme.palette.primary.main, 0.09),
