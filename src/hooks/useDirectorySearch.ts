@@ -31,5 +31,6 @@ export function useDirectorySearch({ city, allCheckpoints }: DirectoryProps) {
     status: state.status,
     refresh,
     total: data?.checkpoints.length ?? 0,
+    checkpoints: data?.checkpoints ?? [],
   };
 }
