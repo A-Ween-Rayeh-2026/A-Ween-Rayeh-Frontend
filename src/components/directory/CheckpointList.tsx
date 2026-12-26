@@ -21,6 +21,7 @@ export default function CheckpointList({
           entering={item.entering}
           leaving={item.leaving}
           distanceMeters={item.distance_meters}
+          reportSlug={item.slug}
         />
       ))}
     </Stack>

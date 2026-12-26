@@ -35,7 +35,7 @@ export default function ReportFeed({
           <PanelTitle title={t.feed} Icon={ForumOutlined} />
           <ResultCount>{items.length}</ResultCount>
         </ReportRow>
-        <ReportText variant="subtitle2" color="text.secondary">
+        <ReportText variant="body2" color="text.secondary">
           {name}
         </ReportText>
         {added && (

@@ -1,13 +1,13 @@
 import CheckRounded from "@mui/icons-material/CheckRounded";
 import DirectionsCarRounded from "@mui/icons-material/DirectionsCarRounded";
-import PriorityHighRounded from "@mui/icons-material/PriorityHighRounded";
-import RemoveRounded from "@mui/icons-material/RemoveRounded";
+import WarningAmberRounded from "@mui/icons-material/WarningAmberRounded";
+import BlockRounded from "@mui/icons-material/BlockRounded";
 import QuestionMarkRounded from "@mui/icons-material/QuestionMarkRounded";
 
 export const CONDITIONS = [
   { code: "open", Icon: CheckRounded },
   { code: "traffic", Icon: DirectionsCarRounded },
-  { code: "heavy_traffic", Icon: PriorityHighRounded },
-  { code: "closed", Icon: RemoveRounded },
+  { code: "heavy_traffic", Icon: WarningAmberRounded },
+  { code: "closed", Icon: BlockRounded },
   { code: "unknown", Icon: QuestionMarkRounded },
 ] as const;

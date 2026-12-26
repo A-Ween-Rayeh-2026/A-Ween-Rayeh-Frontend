@@ -4,7 +4,7 @@ import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
 import CardMedia from "@mui/material/CardMedia";
 import type { ConditionIconProps } from "@/types/conditions";
-import { conditionColors } from "@/theme/conditions";
+import { conditionAccents, conditionColors } from "@/theme/conditions";
 
 export const ReportRow = styled(Stack)(({ theme }) => ({
   flexDirection: "row",
@@ -21,16 +21,26 @@ export const Choices = styled(Stack)(({ theme }) => ({
 export const StatusChoice = styled(Button, {
   shouldForwardProp: (key) => key !== "code",
 })<ConditionIconProps>(({ theme, code }) => {
+  const accent = conditionAccents[code];
   const color = conditionColors[theme.palette.mode][code];
   return {
     color,
     justifyContent: "flex-start",
     minHeight: theme.spacing(5.5),
-    borderColor: theme.palette.divider,
+    backgroundColor: theme.alpha(accent, 0.12),
+    borderColor: theme.alpha(accent, 0.48),
+    "&:hover": {
+      borderColor: color,
+      backgroundColor: theme.alpha(accent, 0.18),
+    },
+    "&:focus-visible": {
+      outline: "2px solid currentColor",
+      outlineOffset: theme.spacing(0.25),
+    },
     lineHeight: 1.4,
     textAlign: "start",
     '&[aria-pressed="true"]': {
-      backgroundColor: theme.alpha(color, 0.1),
+      backgroundColor: theme.alpha(accent, 0.24),
       borderColor: color,
       boxShadow: `inset 0 0 0 1px ${color}`,
     },
