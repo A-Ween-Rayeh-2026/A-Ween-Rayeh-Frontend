@@ -17,12 +17,9 @@ import { ADMIN_HOME } from "@/constants/admin";
 import { ROUTES } from "@/constants/navigation";
 import { usePreferences } from "@/hooks/usePreferences";
 import { adminMessages } from "@/i18n/admin";
-type Props = {
-  signIn: (email: string, password: string) => Promise<void>;
-  loginError: (error: unknown) => keyof (typeof adminMessages)["en"];
-};
+import { signIn, loginError } from "@/services/adminApi";
 
-export default function LoginForm({ signIn, loginError }: Props) {
+export default function LoginForm() {
   const { locale } = usePreferences();
   const t = adminMessages[locale];
   const [show, setShow] = useState(false);
