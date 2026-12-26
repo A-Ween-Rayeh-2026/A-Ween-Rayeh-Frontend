@@ -22,6 +22,10 @@ function formatMessages(dictionary: typeof ar | typeof en) {
       dictionary.searchCount
         .replace("{cities}", String(cities))
         .replace("{checkpoints}", String(checkpoints)),
+    cityTitle: (name: string) =>
+      dictionary.cityTitle.replace("{name}", () => name),
+    cityDescription: (name: string) =>
+      dictionary.cityDescription.replace("{name}", () => name),
   };
 }
 
