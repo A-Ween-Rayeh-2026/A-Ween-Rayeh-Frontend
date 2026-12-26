@@ -6,6 +6,7 @@ export type CheckpointCardProps = Pick<
   CheckpointEntry,
   "entering" | "leaving"
 > & {
+  onDetails?: () => void;
   name: string;
   cities?: PlaceName[];
   selectedCity?: string;
