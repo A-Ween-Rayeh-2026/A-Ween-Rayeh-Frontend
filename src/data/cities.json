@@ -1,0 +1,57 @@
+[
+  {
+    "slug": "jenin",
+    "name_ar": "جنين",
+    "name_en": "Jenin"
+  },
+  {
+    "slug": "tubas",
+    "name_ar": "طوباس",
+    "name_en": "Tubas"
+  },
+  {
+    "slug": "tulkarm",
+    "name_ar": "طولكرم",
+    "name_en": "Tulkarm"
+  },
+  {
+    "slug": "nablus",
+    "name_ar": "نابلس",
+    "name_en": "Nablus"
+  },
+  {
+    "slug": "qalqilya",
+    "name_ar": "قلقيلية",
+    "name_en": "Qalqilya"
+  },
+  {
+    "slug": "salfit",
+    "name_ar": "سلفيت",
+    "name_en": "Salfit"
+  },
+  {
+    "slug": "ramallah",
+    "name_ar": "رام الله",
+    "name_en": "Ramallah"
+  },
+  {
+    "slug": "jericho",
+    "name_ar": "أريحا",
+    "name_en": "Jericho"
+  },
+  {
+    "slug": "jerusalem",
+    "name_ar": "القدس",
+    "name_en": "Jerusalem"
+  },
+  {
+    "slug": "bethlehem",
+    "name_ar": "بيت لحم",
+    "name_en": "Bethlehem"
+  },
+  {
+    "slug": "hebron",
+    "name_ar": "الخليل",
+    "name_en": "Hebron"
+  }
+]

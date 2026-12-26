@@ -7,6 +7,7 @@ import { components } from "./overrides";
 
 const palettes = {
   [LIGHT]: {
+    warning: { main: "#f6c762" },
     primary: { main: "#086452", contrastText: "#ffffff" },
     secondary: { main: "#0b5147", contrastText: "#ffffff" },
     background: { default: "#f3f7f5", paper: "#ffffff" },
@@ -14,6 +15,7 @@ const palettes = {
     divider: "#d7e3df",
   },
   [DARK]: {
+    warning: { main: "#f4cd82" },
     primary: { main: "#82dfc2", contrastText: "#0a3028" },
     secondary: { main: "#152f40", contrastText: "#f1f8f7" },
     background: { default: "#0b191e", paper: "#14282d" },
