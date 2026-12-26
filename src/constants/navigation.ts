@@ -4,6 +4,7 @@ import SettingsOutlined from "@mui/icons-material/SettingsOutlined";
 
 export const ROUTES = {
   home: "/",
+  nearby: "/nearby",
   pinned: "/pinned",
   settings: "/settings",
 } as const;
