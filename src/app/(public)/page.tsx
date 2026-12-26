@@ -5,7 +5,14 @@ import { ROUTES } from "@/constants/navigation";
 import { findCity } from "@/data/directory";
 
 export default async function Home({ searchParams }: PageProps<"/">) {
-  const { city, view } = await searchParams;
+  const { city, view, preview } = await searchParams;
+
+  if (process.env.NODE_ENV === "development" && preview === CHECKPOINTS_VIEW) {
+    const { default: CardPreview } =
+      await import("@/components/checkpoints/CardPreview");
+    return <CardPreview />;
+  }
+
   if (typeof city === "string" && findCity(city)) redirect(cityHref(city));
 
   const allCheckpoints = view === CHECKPOINTS_VIEW;

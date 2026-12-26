@@ -12,11 +12,6 @@ export function findCity(slug: string) {
   return cities.find((city) => city.slug === slug);
 }
 
-export function linkedCities(
-  checkpoint: CheckpointEntry,
-  excludeSlug?: string,
-) {
-  return cities.filter(
-    ({ slug }) => slug !== excludeSlug && checkpoint.cities.includes(slug),
-  );
+export function linkedCities(checkpoint: CheckpointEntry) {
+  return cities.filter(({ slug }) => checkpoint.cities.includes(slug));
 }
