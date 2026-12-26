@@ -16,12 +16,11 @@ import { Banner } from "@/components/layout/PageBannerStyles";
 import { ADMIN_HOME } from "@/constants/admin";
 import { ROUTES } from "@/constants/navigation";
 import { usePreferences } from "@/hooks/usePreferences";
-import { adminMessages } from "@/i18n/admin";
 import { signIn, loginError } from "@/services/adminApi";
 
 export default function LoginForm() {
-  const { locale } = usePreferences();
-  const t = adminMessages[locale];
+  const { messages } = usePreferences();
+  const t = messages.admin;
   const [show, setShow] = useState(false);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<ReturnType<typeof loginError>>();

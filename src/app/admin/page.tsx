@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import { canAccessAdmin } from "@/admin/ability";
-import { ADMIN_LOGIN } from "@/constants/admin";
+import { ADMIN_LOGIN, ADMIN_SESSION_STATE } from "@/constants/admin";
 import AdminOverview from "@/components/admin/AdminOverview";
 import SessionError from "@/components/admin/SessionError";
 import { getCities } from "@/services/citiesApi";
@@ -21,7 +21,8 @@ async function directoryTotals() {
 
 export default async function AdminPage() {
   const session = await readSession();
-  if (session.state === "unavailable") return <SessionError />;
+  if (session.state === ADMIN_SESSION_STATE.unavailable)
+    return <SessionError />;
   if (!canAccessAdmin(session)) redirect(ADMIN_LOGIN);
   return (
     <AdminOverview email={session.email} totals={await directoryTotals()} />
