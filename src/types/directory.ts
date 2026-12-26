@@ -1,22 +1,19 @@
-import type { DirectionStatus } from "./conditions";
+import type { CheckpointCity } from "./checkpoint";
+import type { DirectoryData } from "./directoryApi";
 
-export type PlaceName = {
-  slug: string;
-  name_ar: string;
-  name_en: string;
-};
-
-export type CityEntry = PlaceName & { count: number };
-export type CheckpointEntry = PlaceName & {
-  cities: string[];
-  entering?: DirectionStatus;
-  leaving?: DirectionStatus;
-};
+export type PlaceName = CheckpointCity;
+export type CityEntry = DirectoryData["cities"][number];
+export type CheckpointEntry = DirectoryData["checkpoints"][number];
 
 export type DirectoryProps = {
-  city?: CityEntry;
+  city?: PlaceName;
   allCheckpoints?: boolean;
 };
+
+export type DirectoryState =
+  | { status: "loading" }
+  | { status: "error" }
+  | { status: "ready"; data: DirectoryData };
 
 export type SearchFieldProps = {
   value: string;
@@ -31,15 +28,27 @@ export type SearchBannerProps = SearchFieldProps & {
 export type CityGridProps = {
   cities: CityEntry[];
   showAll: boolean;
+  total: number;
 };
 
 export type CheckpointListProps = {
   checkpoints: CheckpointEntry[];
-  city?: CityEntry;
+  city?: PlaceName;
 };
 
 export type PlaceMarkProps = { slug: string };
 
-export type CityTileProps = { city?: CityEntry };
+export type CityTileProps = { city?: PlaceName; count: number };
 
 export type CityErrorProps = { retry: () => void };
+
+export type DirectoryErrorProps = Partial<CityErrorProps> & {
+  list?: boolean;
+};
+
+export type DirectoryResultsProps = DirectoryData & {
+  city?: PlaceName;
+  term: string;
+  total: number;
+  onClear: () => void;
+};

@@ -48,7 +48,11 @@ export default function CheckpointCard({
                       {placeName(city, locale)}
                     </Typography>
                   ) : (
-                    <CityLink key={city.slug} href={cityHref(city.slug)}>
+                    <CityLink
+                      prefetch={false}
+                      key={city.slug}
+                      href={cityHref(city.slug)}
+                    >
                       {placeName(city, locale)}
                     </CityLink>
                   ),

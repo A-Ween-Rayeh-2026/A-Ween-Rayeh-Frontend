@@ -1,6 +1,5 @@
 import Stack from "@mui/material/Stack";
 import CheckpointCard from "@/components/checkpoints/CheckpointCard";
-import { linkedCities } from "@/data/directory";
 import { usePreferences } from "@/hooks/usePreferences";
 import type { CheckpointListProps } from "@/types/directory";
 import { placeName } from "@/utils/directory";
@@ -17,7 +16,7 @@ export default function CheckpointList({
         <CheckpointCard
           key={item.slug}
           name={placeName(item, locale)}
-          cities={linkedCities(item)}
+          cities={item.cities}
           selectedCity={city?.slug}
           entering={item.entering}
           leaving={item.leaving}
