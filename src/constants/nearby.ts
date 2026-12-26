@@ -13,3 +13,11 @@ export const NEARBY_STATE = {
   insecure: "insecure",
   failed: "failed",
 } as const;
+
+export const POSITION_OPTIONS: PositionOptions = {
+  enableHighAccuracy: true,
+  maximumAge: 0,
+  timeout: 12_000,
+};
+
+export const INVALID_NEARBY_RESULT = "Invalid nearby checkpoint";
