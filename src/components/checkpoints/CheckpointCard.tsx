@@ -8,6 +8,7 @@ import { cityHref } from "@/constants/directory";
 import { usePreferences } from "@/hooks/usePreferences";
 import type { CheckpointCardProps } from "@/types/checkpointCard";
 import { placeName } from "@/utils/directory";
+import ReportsLink from "@/components/reports/ReportsLink";
 import CheckpointDistance from "@/components/nearby/CheckpointDistance";
 import { Card, CityLink, CityLinks } from "./CheckpointCardStyles";
 import CheckpointDirection from "./CheckpointDirection";
@@ -15,6 +16,7 @@ import CheckpointDirection from "./CheckpointDirection";
 export default function CheckpointCard({
   name,
   distanceMeters,
+  reportSlug,
   cities,
   selectedCity,
   ...statuses
@@ -40,6 +42,7 @@ export default function CheckpointCard({
             {distanceMeters != null && (
               <CheckpointDistance meters={distanceMeters} />
             )}
+            {reportSlug && <ReportsLink checkpoint={reportSlug} />}
             {!!cities?.length && (
               <CityLinks direction="row" useFlexGap>
                 {cities.map((city) =>

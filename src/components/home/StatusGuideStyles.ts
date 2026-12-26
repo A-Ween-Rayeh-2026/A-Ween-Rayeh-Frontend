@@ -4,7 +4,7 @@ import AccordionSummary, {
   accordionSummaryClasses,
 } from "@mui/material/AccordionSummary";
 import { styled } from "@mui/material/styles";
-import { conditionColors } from "@/theme/conditions";
+import { conditionAccents, conditionColors } from "@/theme/conditions";
 import type { ConditionIconProps } from "@/types/conditions";
 
 export const GuideItem = styled(Accordion)(({ theme }) => ({
@@ -36,6 +36,6 @@ export const ConditionIcon = styled(Box, {
     height: theme.spacing(4),
     borderRadius: "50%",
     color,
-    background: theme.alpha(color, 0.13),
+    background: theme.alpha(conditionAccents[code], 0.18),
   };
 });

@@ -12,6 +12,7 @@ export async function getPageMetadata(
   const descriptions = {
     pinned: t.pinnedIntro,
     settings: t.settingsIntro,
+    reports: t.report.intro,
     nearby: t.nearbyInfo.title,
   };
   return {

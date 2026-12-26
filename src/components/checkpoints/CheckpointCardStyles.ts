@@ -3,7 +3,7 @@ import Paper from "@mui/material/Paper";
 import { styled } from "@mui/material/styles";
 import Stack from "@mui/material/Stack";
 import Link from "next/link";
-import { conditionColors } from "@/theme/conditions";
+import { conditionAccents, conditionColors } from "@/theme/conditions";
 import type { ConditionIconProps } from "@/types/conditions";
 
 export const Card = styled(Paper)(({ theme }) => ({
@@ -62,7 +62,7 @@ export const Badge = styled(Box, {
     padding: theme.spacing(0.35, 1.25),
     color,
     borderRadius: theme.spacing(2.25),
-    backgroundColor: theme.alpha(color, 0.085),
+    backgroundColor: theme.alpha(conditionAccents[code], 0.15),
     "& svg": { fontSize: theme.typography.pxToRem(17) },
     [theme.breakpoints.down("sm")]: {
       ...theme.typography.caption,

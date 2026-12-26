@@ -5,6 +5,7 @@ import Stack from "@mui/material/Stack";
 import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
 import RefreshRounded from "@mui/icons-material/RefreshRounded";
+import ReportsLink from "@/components/reports/ReportsLink";
 import InfoOutlined from "@mui/icons-material/InfoOutlined";
 import {
   DIRECTORY_STATUS,
@@ -73,6 +74,7 @@ export default function RoadOverview({ city, allCheckpoints }: DirectoryProps) {
         </Grid>
         <Grid size={{ xs: 12, md: 4 }}>
           <Stack spacing={2}>
+            <ReportsLink />
             <StatusGuide />
             <DirectoryNote direction="row" spacing={1} useFlexGap>
               <InfoOutlined fontSize="small" />
