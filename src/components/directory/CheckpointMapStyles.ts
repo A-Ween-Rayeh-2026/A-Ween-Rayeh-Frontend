@@ -1,5 +1,6 @@
+import Box from "@mui/material/Box";
 import { styled } from "@mui/material/styles";
-export const Canvas = styled("div")(({ theme }) => ({
+export const Canvas = styled(Box)(({ theme }) => ({
   height: "clamp(340px, 55dvh, 560px)",
   isolation: "isolate",
   borderRadius: theme.spacing(2.25),

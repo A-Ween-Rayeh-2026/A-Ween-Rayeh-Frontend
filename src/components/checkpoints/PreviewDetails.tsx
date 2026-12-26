@@ -29,7 +29,7 @@ export default function PreviewDetails({
       slotProps={{ paper: { sx: { m: 1.5, width: "100%" } } }}
     >
       <DialogTitle id="preview-details">
-        {t.checkpointDetails} · Mock
+        {t.checkpointDetails} · {t.mockLabel}
       </DialogTitle>
       <DialogContent>
         <Stack spacing={2}>

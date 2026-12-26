@@ -37,6 +37,18 @@
   "openMap": "View on OpenStreetMap",
   "noPosition": "Location unavailable",
   "noPeakData": "Not enough history to show peak hours.",
+  "insights": {
+    "wait": "Estimated wait",
+    "minutes": "min",
+    "hours": "Opening hours",
+    "history": "Recent changes",
+    "reports": "Community reports",
+    "alternative": "Alternative road",
+    "peak": "Peak hours",
+    "share": "Share of updates reporting congestion by local hour",
+    "missing": "Unavailable"
+  },
+  "mockLabel": "Mock",
   "cities": "Cities",
   "checkpoints": "Checkpoints",
   "allCheckpoints": "All checkpoints",

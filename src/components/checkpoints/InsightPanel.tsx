@@ -5,44 +5,14 @@ import Grid from "@mui/material/Grid";
 import Paper from "@mui/material/Paper";
 import { usePreferences } from "@/hooks/usePreferences";
 import type { CheckpointInsights } from "@/types/checkpointInsights";
-
-const labels = {
-  en: {
-    wait: "Estimated wait",
-    minutes: "min",
-    hours: "Opening hours",
-    history: "Recent changes",
-    reports: "Community reports",
-    alternative: "Alternative road",
-    peak: "Peak hours",
-    share: "Share of updates reporting congestion by local hour",
-    missing: "Unavailable",
-  },
-  ar: {
-    wait: "الانتظار المتوقع",
-    minutes: "دقيقة",
-    hours: "ساعات العمل",
-    history: "آخر التغييرات",
-    reports: "بلاغات المجتمع",
-    alternative: "طريق بديل",
-    peak: "ساعات الذروة",
-    share: "نسبة التحديثات التي تشير إلى ازدحام حسب الساعة المحلية",
-    missing: "غير متوفر",
-  },
-};
+import { OBSERVATION_FORMAT } from "@/constants/checkpointInsights";
+import { formatPeakHours } from "@/utils/peakHours";
 
 export default function InsightPanel({ data }: { data?: CheckpointInsights }) {
   const { locale, messages: t } = usePreferences();
-  const s = labels[locale];
-  const format = new Intl.DateTimeFormat(locale, {
-    dateStyle: "medium",
-    timeStyle: "short",
-    timeZone: "Asia/Hebron",
-  });
-  const weekday = new Intl.DateTimeFormat(locale, {
-    weekday: "long",
-    timeZone: "UTC",
-  });
+  const s = t.insights;
+  const format = new Intl.DateTimeFormat(locale, OBSERVATION_FORMAT);
+  const peaks = formatPeakHours(data?.peaks ?? [], locale);
   const alternative = data?.alternative;
   return (
     <Stack spacing={1.5}>
@@ -67,9 +37,9 @@ export default function InsightPanel({ data }: { data?: CheckpointInsights }) {
               </Typography>
               <Typography variant="subtitle1">
                 {data.hours ? (
-                  <bdi dir="ltr">
+                  <Typography component="bdi" variant="inherit" dir="ltr">
                     {data.hours.opens} – {data.hours.closes}
-                  </bdi>
+                  </Typography>
                 ) : (
                   s.missing
                 )}
@@ -84,44 +54,39 @@ export default function InsightPanel({ data }: { data?: CheckpointInsights }) {
           <Typography variant="body2">
             {alternative.name[locale]} ·{" "}
             {t.conditions[alternative.condition].label} ·{" "}
-            <bdi dir="ltr">{alternative.hours}</bdi>
+            <Typography component="bdi" variant="inherit" dir="ltr">
+              {alternative.hours}
+            </Typography>
           </Typography>
         </Stack>
       )}
       <Stack spacing={0.75}>
         <Typography variant="subtitle1">{s.peak}</Typography>
-        {data?.peaks.length ? (
+        {peaks.length ? (
           <>
             <Typography variant="body2" color="text.secondary">
               {s.share}
             </Typography>
-            {data.peaks.map(({ weekday: day, hour, percent }) => {
-              const label =
-                weekday.format(Date.UTC(2026, 0, 4 + day)) +
-                " " +
-                String(hour).padStart(2, "0") +
-                ":00";
-              return (
-                <Stack
-                  key={label}
-                  direction="row"
-                  useFlexGap
-                  spacing={1.5}
-                  sx={{ alignItems: "center" }}
-                >
-                  <Typography variant="body2" sx={{ minWidth: 104 }}>
-                    {label}
-                  </Typography>
-                  <LinearProgress
-                    aria-label={label}
-                    variant="determinate"
-                    value={percent}
-                    sx={{ flex: 1, height: 8, borderRadius: 2 }}
-                  />
-                  <Typography variant="caption">{percent}%</Typography>
-                </Stack>
-              );
-            })}
+            {peaks.map(({ label, percent }) => (
+              <Stack
+                key={label}
+                direction="row"
+                useFlexGap
+                spacing={1.5}
+                sx={{ alignItems: "center" }}
+              >
+                <Typography variant="body2" sx={{ minWidth: 104 }}>
+                  {label}
+                </Typography>
+                <LinearProgress
+                  aria-label={label}
+                  variant="determinate"
+                  value={percent}
+                  sx={{ flex: 1, height: 8, borderRadius: 2 }}
+                />
+                <Typography variant="caption">{percent}%</Typography>
+              </Stack>
+            ))}
           </>
         ) : (
           <Typography variant="body2" color="text.secondary">
@@ -148,7 +113,13 @@ export default function InsightPanel({ data }: { data?: CheckpointInsights }) {
                 {t[row.direction]} · {t.conditions[row.condition].label}
               </Typography>
               <Typography variant="caption" color="text.secondary">
-                <time dateTime={row.at}>{format.format(new Date(row.at))}</time>
+                <Typography
+                  component="time"
+                  variant="inherit"
+                  dateTime={row.at}
+                >
+                  {format.format(new Date(row.at))}
+                </Typography>
               </Typography>
             </Stack>
           ))}
@@ -162,9 +133,13 @@ export default function InsightPanel({ data }: { data?: CheckpointInsights }) {
               <Typography variant="body2">{report.text[locale]}</Typography>
               <Typography variant="caption" color="text.secondary">
                 {report.verified ? t.verified : t.unverified} ·{" "}
-                <time dateTime={report.at}>
+                <Typography
+                  component="time"
+                  variant="inherit"
+                  dateTime={report.at}
+                >
                   {format.format(new Date(report.at))}
-                </time>
+                </Typography>
               </Typography>
             </Stack>
           ))}
