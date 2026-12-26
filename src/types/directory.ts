@@ -1,3 +1,5 @@
+import type { DirectionStatus } from "./conditions";
+
 export type PlaceName = {
   slug: string;
   name_ar: string;
@@ -5,7 +7,11 @@ export type PlaceName = {
 };
 
 export type CityEntry = PlaceName & { count: number };
-export type CheckpointEntry = PlaceName & { cities: string[] };
+export type CheckpointEntry = PlaceName & {
+  cities: string[];
+  entering?: DirectionStatus;
+  leaving?: DirectionStatus;
+};
 
 export type DirectoryProps = {
   city?: CityEntry;

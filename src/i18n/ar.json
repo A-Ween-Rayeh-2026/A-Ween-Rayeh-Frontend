@@ -47,6 +47,16 @@
   "copyLink": "نسخ الرابط",
   "copyManually": "انسخ الرابط يدويًا",
   "linkCopied": "تم نسخ الرابط",
+  "entering": "دخول",
+  "leaving": "خروج",
+  "verified": "تحديث موثّق",
+  "unverified": "بانتظار التحقّق",
+  "lastObservation": "آخر تحديث",
+  "oldObservation": "تحديث قديم",
+  "noObservation": "ما في تحديثات",
+  "sampleTitle": "معاينة بطاقات الحواجز",
+  "sampleHint": "أمثلة تدريبية بأسماء وأوقات افتراضية. لا تستخدمها لتخطيط رحلتك.",
+  "sampleName": "حاجز تجريبي {number}",
   "guide": "دليل الحالات",
   "conditions": {
     "open": {
