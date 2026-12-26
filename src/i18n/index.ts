@@ -7,6 +7,8 @@ function formatMessages(dictionary: typeof ar | typeof en) {
 
   return {
     ...dictionary,
+    nearbyIntro: (radius: string) =>
+      dictionary.nearbyIntro.replace("{radius}", radius),
     checkpointCount(count: number) {
       if ("zero" in forms) {
         if (count === 0) return forms.zero;

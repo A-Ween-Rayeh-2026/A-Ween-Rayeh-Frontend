@@ -9,8 +9,13 @@ export async function getPageMetadata(
   const { locale } = await getPreferences();
   const t = messages[locale];
 
+  const descriptions = {
+    pinned: t.pinnedIntro,
+    settings: t.settingsIntro,
+    nearby: t.nearbyInfo.title,
+  };
   return {
     title: `${t[page]} | ${t.title}`,
-    description: page === "pinned" ? t.pinnedIntro : t.settingsIntro,
+    description: descriptions[page],
   };
 }

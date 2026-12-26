@@ -7,6 +7,7 @@ export type CheckpointCardProps = Pick<
   "entering" | "leaving"
 > & {
   name: string;
+  distanceMeters?: number | null;
   cities?: PlaceName[];
   selectedCity?: string;
 };
