@@ -17,5 +17,5 @@ export function useDirectorySearch({ city, allCheckpoints }: DirectoryProps) {
   const matchedCheckpoints =
     listOnly || term ? searchPlaces(locations, term, locale) : [];
 
-  return { query, setQuery, term, matchedCities, matchedCheckpoints };
+  return { query, setQuery, term, listOnly, matchedCities, matchedCheckpoints };
 }
