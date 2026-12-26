@@ -5,6 +5,7 @@ import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { DirectoryRow } from "@/components/directory/DirectoryStyles";
 import { CHECKPOINT_DIRECTIONS } from "@/constants/checkpointStatus";
+import CheckpointPin from "@/components/pinned/CheckpointPin";
 import { cityHref } from "@/constants/directory";
 import { usePreferences } from "@/hooks/usePreferences";
 import type { CheckpointCardProps } from "@/types/checkpointCard";
@@ -13,6 +14,7 @@ import { Card, CityLink, CityLinks } from "./CheckpointCardStyles";
 import CheckpointDirection from "./CheckpointDirection";
 
 export default function CheckpointCard({
+  slug,
   name,
   cities,
   selectedCity,
@@ -32,8 +34,16 @@ export default function CheckpointCard({
         <Grid size={{ xs: 12, sm: 4 }}>
           <Stack component="header" spacing={0.75}>
             <DirectoryRow direction="row" spacing={0.75} useFlexGap>
-              <PlaceOutlined color="primary" fontSize="small" />
-              <Typography variant="h6" component="h3">
+              {slug ? (
+                <CheckpointPin slug={slug} name={name} />
+              ) : (
+                <PlaceOutlined color="primary" fontSize="small" />
+              )}
+              <Typography
+                variant="h6"
+                component="h3"
+                sx={{ overflowWrap: "anywhere" }}
+              >
                 {name}
               </Typography>
             </DirectoryRow>
