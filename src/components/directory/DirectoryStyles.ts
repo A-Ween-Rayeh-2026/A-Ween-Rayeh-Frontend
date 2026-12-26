@@ -93,8 +93,3 @@ export const DirectoryNote = styled(Stack)(({ theme }) => ({
   paddingInline: theme.spacing(1),
   color: theme.palette.text.secondary,
 }));
-
-export const LocationRow = styled(Stack)(({ theme }) => ({
-  paddingBlock: theme.spacing(1.5),
-  "& + &": { borderBlockStart: `1px solid ${theme.palette.divider}` },
-}));
