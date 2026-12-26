@@ -18,6 +18,7 @@ export default function CheckpointList({
           name={placeName(item, locale)}
           cities={item.cities}
           selectedCity={city?.slug}
+          slug={item.slug}
           entering={item.entering}
           leaving={item.leaving}
         />

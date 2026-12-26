@@ -9,6 +9,7 @@ export type CheckpointCardProps = Pick<
   name: string;
   cities?: PlaceName[];
   selectedCity?: string;
+  slug?: string;
 };
 
 export type DirectionProps = {

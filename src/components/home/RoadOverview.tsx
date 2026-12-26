@@ -15,6 +15,7 @@ import { useDirectorySearch } from "@/hooks/useDirectorySearch";
 import { placeName } from "@/utils/directory";
 import type { DirectoryProps } from "@/types/directory";
 import DirectoryError from "@/components/directory/DirectoryError";
+import HomePins from "@/components/pinned/HomePins";
 import LoadingCity from "@/components/directory/LoadingCity";
 import DirectoryActions from "@/components/directory/DirectoryActions";
 import DirectoryResults from "@/components/directory/DirectoryResults";
@@ -34,6 +35,7 @@ export default function RoadOverview({ city, allCheckpoints }: DirectoryProps) {
     status,
     refresh,
     total,
+    checkpoints,
   } = useDirectorySearch({ city, allCheckpoints });
   const title = city
     ? placeName(city, locale)
@@ -54,6 +56,9 @@ export default function RoadOverview({ city, allCheckpoints }: DirectoryProps) {
       <Grid container spacing={{ xs: 2, md: 3 }}>
         <Grid size={{ xs: 12, md: 8 }}>
           <Stack spacing={2.5} useFlexGap>
+            {!listOnly && !term && status === DIRECTORY_STATUS.ready && (
+              <HomePins items={checkpoints} />
+            )}
             {listOnly && <DirectoryActions city={city} />}
             {status === DIRECTORY_STATUS.loading && <LoadingCity />}
             {status === DIRECTORY_STATUS.error && (
