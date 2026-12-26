@@ -1,3 +1,4 @@
+import Button from "@mui/material/Button";
 import PlaceOutlined from "@mui/icons-material/PlaceOutlined";
 import Grid from "@mui/material/Grid";
 import Stack from "@mui/material/Stack";
@@ -15,9 +16,10 @@ export default function CheckpointCard({
   name,
   cities,
   selectedCity,
+  onDetails,
   ...statuses
 }: CheckpointCardProps) {
-  const { locale } = usePreferences();
+  const { locale, messages } = usePreferences();
 
   return (
     <Card variant="outlined">
@@ -58,6 +60,16 @@ export default function CheckpointCard({
                   ),
                 )}
               </CityLinks>
+            )}
+            {onDetails && (
+              <Button
+                size="small"
+                sx={{ alignSelf: "flex-start" }}
+                onClick={onDetails}
+                aria-label={messages.details + " " + name}
+              >
+                {messages.details}
+              </Button>
             )}
           </Stack>
         </Grid>
