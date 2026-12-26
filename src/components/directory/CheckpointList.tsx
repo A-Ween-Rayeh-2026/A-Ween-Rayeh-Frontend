@@ -20,6 +20,7 @@ export default function CheckpointList({
           selectedCity={city?.slug}
           entering={item.entering}
           leaving={item.leaving}
+          distanceMeters={item.distance_meters}
         />
       ))}
     </Stack>

@@ -24,6 +24,35 @@
   "cities": "Cities",
   "checkpoints": "Checkpoints",
   "allCheckpoints": "All checkpoints",
+  "nearby": "Nearby checkpoints",
+  "nearbyIntro": "Checkpoints within {radius} of your location, nearest first.",
+  "distanceUnits": {
+    "meters": "m",
+    "kilometers": "km"
+  },
+  "nearbyInfo": {
+    "link": "Near me",
+    "title": "Find checkpoints near you",
+    "idle": "When you select the button, your location is sent to the server for this search only. There’s no continuous tracking.",
+    "locate": "Use my location",
+    "locating": "Finding your location…",
+    "loading": "Searching for checkpoints…",
+    "wait": "You can cancel the search and return to the city list.",
+    "cancel": "Cancel search",
+    "error": "Search unavailable",
+    "denied": "Location access is blocked. Allow it in your browser settings or select a city on the home page.",
+    "unavailable": "Your location is unavailable. Check your location settings and try again.",
+    "timeout": "Finding your location took too long. Try again or select a city on the home page.",
+    "unsupported": "This browser does not support location access. Choose a city on the home page.",
+    "insecure": "Open this page over a secure connection to use your location.",
+    "failed": "Couldn’t load nearby checkpoints. Check your connection and try again.",
+    "refresh": "Update location",
+    "closest": "Nearest first",
+    "empty": "No checkpoints nearby",
+    "emptyHint": "No listed checkpoints are within range. View all checkpoints or update your location.",
+    "approximate": "Location accuracy is low. Distances and results may differ from your actual position.",
+    "distanceNote": "Distances are straight-line estimates and may differ from driving distances."
+  },
   "checkpointCount": {
     "one": "{count} checkpoint",
     "other": "{count} checkpoints"
