@@ -1,26 +1,26 @@
 import type { SvgIconComponent } from "@mui/icons-material";
+import AccountBalanceOutlined from "@mui/icons-material/AccountBalanceOutlined";
 import ApartmentOutlined from "@mui/icons-material/ApartmentOutlined";
 import CastleOutlined from "@mui/icons-material/CastleOutlined";
 import ChurchOutlined from "@mui/icons-material/ChurchOutlined";
-import ForestOutlined from "@mui/icons-material/ForestOutlined";
-import GrassOutlined from "@mui/icons-material/GrassOutlined";
-import LandscapeOutlined from "@mui/icons-material/LandscapeOutlined";
-import LocalFloristOutlined from "@mui/icons-material/LocalFloristOutlined";
+import CottageOutlined from "@mui/icons-material/CottageOutlined";
+import FortOutlined from "@mui/icons-material/FortOutlined";
+import HolidayVillageOutlined from "@mui/icons-material/HolidayVillageOutlined";
+import LocationCityOutlined from "@mui/icons-material/LocationCityOutlined";
 import MosqueOutlined from "@mui/icons-material/MosqueOutlined";
-import ParkOutlined from "@mui/icons-material/ParkOutlined";
-import SpaOutlined from "@mui/icons-material/SpaOutlined";
-import WbSunnyOutlined from "@mui/icons-material/WbSunnyOutlined";
+import StorefrontOutlined from "@mui/icons-material/StorefrontOutlined";
+import VillaOutlined from "@mui/icons-material/VillaOutlined";
 
 export const CITY_MARKS: Readonly<Record<string, SvgIconComponent>> = {
   bethlehem: ChurchOutlined,
   hebron: CastleOutlined,
-  jenin: LocalFloristOutlined,
-  jericho: WbSunnyOutlined,
+  jenin: LocationCityOutlined,
+  jericho: FortOutlined,
   jerusalem: MosqueOutlined,
-  nablus: LandscapeOutlined,
-  qalqilya: ParkOutlined,
+  nablus: StorefrontOutlined,
+  qalqilya: HolidayVillageOutlined,
   ramallah: ApartmentOutlined,
-  salfit: SpaOutlined,
-  tubas: GrassOutlined,
-  tulkarm: ForestOutlined,
+  salfit: VillaOutlined,
+  tubas: CottageOutlined,
+  tulkarm: AccountBalanceOutlined,
 };
