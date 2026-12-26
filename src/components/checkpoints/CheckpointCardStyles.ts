@@ -1,3 +1,4 @@
+import Box from "@mui/material/Box";
 import Paper from "@mui/material/Paper";
 import { styled } from "@mui/material/styles";
 import Stack from "@mui/material/Stack";
@@ -49,7 +50,7 @@ export const CityLink = styled(Link)(({ theme }) => ({
   "&:hover, &:focus-visible": { textDecorationColor: "currentColor" },
 }));
 
-export const Badge = styled("span", {
+export const Badge = styled(Box, {
   shouldForwardProp: (prop) => prop !== "code",
 })<ConditionIconProps>(({ theme, code }) => {
   const color = conditionColors[theme.palette.mode][code];

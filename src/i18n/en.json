@@ -36,6 +36,7 @@
   "emptyHint": "Check back later or refresh the list.",
   "directoryError": "Unable to load the list. Please try again.",
   "refreshDirectory": "Refresh list",
+  "mapAttribution": "© OpenStreetMap contributors",
   "directoryNote": "Check the update time for each direction. Unknown means no recent status is available.",
   "cityTitle": "{name} checkpoints",
   "cityDescription": "Browse checkpoints linked to {name} and search by name in Arabic or English.",

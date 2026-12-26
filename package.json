@@ -10,7 +10,7 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test:api": "node --import tsx --env-file=.env.example --test tests/apiClient.test.ts tests/citiesApi.test.ts tests/checkpointsApi.test.ts tests/directoryApi.test.ts",
     "check:api": "node --import tsx --env-file=.env.local scripts/checkApi.ts",
-    "check:checkpoints": "node --import tsx --env-file=.env.local scripts/checkCheckpoints.ts"
+    "check:checkpoints": "node --import tsx --env-file=.env.local scripts/verifyCheckpointApi.ts"
   },
   "dependencies": {
     "@emotion/cache": "^11.14.0",

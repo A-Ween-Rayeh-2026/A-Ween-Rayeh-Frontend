@@ -11,3 +11,12 @@ export const CITY_SKELETON_HEIGHTS = {
   checkpoints: 104,
   guide: 104,
 } as const;
+
+export const OPENSTREETMAP_COPYRIGHT_URL =
+  "https://www.openstreetmap.org/copyright";
+
+export const DIRECTORY_STATUS = {
+  loading: "loading",
+  ready: "ready",
+  error: "error",
+} as const;

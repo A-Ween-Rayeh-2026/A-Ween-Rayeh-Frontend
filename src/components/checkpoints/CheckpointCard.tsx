@@ -8,7 +8,7 @@ import { cityHref } from "@/constants/directory";
 import { usePreferences } from "@/hooks/usePreferences";
 import type { CheckpointCardProps } from "@/types/checkpointCard";
 import { placeName } from "@/utils/directory";
-import { Card, CityLink, CityLinks } from "./CheckpointCard.styles";
+import { Card, CityLink, CityLinks } from "./CheckpointCardStyles";
 import CheckpointDirection from "./CheckpointDirection";
 
 export default function CheckpointCard({

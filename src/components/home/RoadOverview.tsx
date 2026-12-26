@@ -6,6 +6,10 @@ import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
 import RefreshRounded from "@mui/icons-material/RefreshRounded";
 import InfoOutlined from "@mui/icons-material/InfoOutlined";
+import {
+  DIRECTORY_STATUS,
+  OPENSTREETMAP_COPYRIGHT_URL,
+} from "@/constants/directory";
 import { usePreferences } from "@/hooks/usePreferences";
 import { useDirectorySearch } from "@/hooks/useDirectorySearch";
 import { placeName } from "@/utils/directory";
@@ -51,9 +55,11 @@ export default function RoadOverview({ city, allCheckpoints }: DirectoryProps) {
         <Grid size={{ xs: 12, md: 8 }}>
           <Stack spacing={2.5} useFlexGap>
             {listOnly && <DirectoryActions city={city} />}
-            {status === "loading" && <LoadingCity />}
-            {status === "error" && <DirectoryError list retry={refresh} />}
-            {status === "ready" && (
+            {status === DIRECTORY_STATUS.loading && <LoadingCity />}
+            {status === DIRECTORY_STATUS.error && (
+              <DirectoryError list retry={refresh} />
+            )}
+            {status === DIRECTORY_STATUS.ready && (
               <DirectoryResults
                 city={city}
                 cities={matchedCities}
@@ -73,14 +79,13 @@ export default function RoadOverview({ city, allCheckpoints }: DirectoryProps) {
               <Typography variant="body2">{messages.directoryNote}</Typography>
             </DirectoryNote>
             <Link
-              href="https://www.openstreetmap.org/copyright"
+              href={OPENSTREETMAP_COPYRIGHT_URL}
               variant="caption"
               color="text.secondary"
-              dir="ltr"
             >
-              © OpenStreetMap contributors
+              {messages.mapAttribution}
             </Link>
-            {status === "ready" && (
+            {status === DIRECTORY_STATUS.ready && (
               <Button startIcon={<RefreshRounded />} onClick={refresh}>
                 {messages.refreshDirectory}
               </Button>
