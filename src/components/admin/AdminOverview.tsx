@@ -14,15 +14,14 @@ import { ADMIN_LOGIN } from "@/constants/admin";
 import { ROUTES } from "@/constants/navigation";
 import { usePreferences } from "@/hooks/usePreferences";
 import { adminMessages } from "@/i18n/admin";
-
+import { signOut } from "@/services/adminApi";
 
 type Props = {
-  signOut: () => Promise<void>;
   email: string;
   totals: { cities: number; checkpoints: number } | null;
 };
 
-export default function AdminOverview({ email, totals, signOut }: Props) {
+export default function AdminOverview({ email, totals }: Props) {
   const { locale } = usePreferences();
   const t = adminMessages[locale];
   const [pending, setPending] = useState(false);
