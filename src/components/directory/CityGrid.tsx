@@ -14,6 +14,7 @@ import { usePreferences } from "@/hooks/usePreferences";
 import { placeName } from "@/utils/directory";
 import type { CityGridProps, CityTileProps } from "@/types/directory";
 import { DirectoryRow, ResultCount, Tile } from "./DirectoryStyles";
+import CompareLink from "@/components/comparison/CompareLink";
 import CityMark from "./CityMark";
 
 function CityTile({ city, count }: CityTileProps) {
@@ -74,6 +75,7 @@ export default function CityGrid({ cities, showAll, total }: CityGridProps) {
         ))}
         {showAll && <CityTile count={total} />}
       </Grid>
+      {showAll && <CompareLink />}
     </Stack>
   );
 }
