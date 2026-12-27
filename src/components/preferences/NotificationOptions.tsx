@@ -1,3 +1,5 @@
+"use client";
+
 import NotificationsNoneRounded from "@mui/icons-material/NotificationsNoneRounded";
 import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
@@ -8,26 +10,18 @@ import { Panel } from "@/components/layout/LayoutStyles";
 import PanelTitle from "@/components/layout/PanelTitle";
 import { NOTIFICATION_GROUPS } from "@/constants/notificationOptions";
 import { usePreferences } from "@/hooks/usePreferences";
-import type { NotificationPreferences } from "@/types/notificationPreferences";
+import { useNotificationPreferences } from "@/hooks/useNotificationPreferences";
 import { OptionLabel, OptionRow, OptionsGrid } from "./NotificationStyles";
 import SummaryTime from "./SummaryTime";
 
-type Props = {
-  value: NotificationPreferences;
-  disabled: boolean;
-  error?: "failed" | "blocked";
-  onChange: (patch: Partial<NotificationPreferences>) => void;
-};
+export default function NotificationOptions() {
+  const { value, disabled, blocked, failed, change } =
+    useNotificationPreferences();
 
-export default function NotificationOptions({
-  value,
-  disabled,
-  error,
-  onChange,
-}: Props) {
   const {
     messages: { notifications: t },
   } = usePreferences();
+  const error = blocked ? t.blocked : failed ? t.failed : undefined;
   return (
     <Panel variant="outlined">
       <Stack spacing={1.5}>
@@ -61,14 +55,14 @@ export default function NotificationOptions({
                       id={key}
                       checked={value[key]}
                       disabled={disabled}
-                      onChange={(e) => onChange({ [key]: e.target.checked })}
+                      onChange={(e) => change({ [key]: e.target.checked })}
                     />
                     {scheduled && (
                       <SummaryTime
                         period={option.key}
                         value={value[option.time]}
                         disabled={disabled || !value[key]}
-                        onChange={(time) => onChange({ [option.time]: time })}
+                        onChange={(time) => change({ [option.time]: time })}
                       />
                     )}
                   </OptionRow>
@@ -78,7 +72,7 @@ export default function NotificationOptions({
           ))}
         </OptionsGrid>
         {error ? (
-          <Alert severity="warning">{t[error]}</Alert>
+          <Alert severity="warning">{error}</Alert>
         ) : (
           <Typography variant="body2" color="text.secondary">
             {t.note}

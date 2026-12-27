@@ -13,3 +13,7 @@ export const SUMMARY_HOURS = {
   morning: { min: "00:00", max: "11:59" },
   evening: { min: "12:00", max: "23:59" },
 } as const;
+
+export const NOTIFICATION_STORAGE_KEY = "awr:notification-preferences:v1";
+export const NOTIFICATION_CHANGE_EVENT = "awr:notification-preferences-changed";
+export const STORAGE_EVENT = "storage";
