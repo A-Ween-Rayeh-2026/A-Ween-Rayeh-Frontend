@@ -1,3 +1,4 @@
+import type { DIRECTORY_STATUS } from "@/constants/directory";
 import type { COMPARISON_VIEW } from "@/constants/comparison";
 import type { CheckpointStatus } from "./checkpoint";
 import type { PlaceName } from "./directory";
@@ -10,3 +11,8 @@ export type Road = PlaceName & {
   cities: PlaceName[];
   directions: (CheckpointStatus & { towards: PlaceName })[];
 };
+
+export type ComparisonListState<T> =
+  | { status: typeof DIRECTORY_STATUS.loading }
+  | { status: typeof DIRECTORY_STATUS.error }
+  | { status: typeof DIRECTORY_STATUS.ready; items: T[] };

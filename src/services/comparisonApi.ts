@@ -47,7 +47,7 @@ export async function getComparisonCheckpoints(
   return items;
 }
 
-function isRoad(road: Road) {
+function isValidComparisonRoad(road: Road) {
   return (
     road?.type === "road" &&
     isCity(road) &&
@@ -83,7 +83,10 @@ export async function getComparisonRoads(
     return data;
   });
   for (const road of roads) {
-    if (!isRoad(road) || !city.some((slug) => inCity(road, slug)))
+    if (
+      !isValidComparisonRoad(road) ||
+      !city.some((slug) => inCity(road, slug))
+    )
       throw new Error("Invalid road for selected cities");
   }
   return roads;

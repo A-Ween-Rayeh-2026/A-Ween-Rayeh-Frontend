@@ -25,14 +25,19 @@ export const ViewButtons = styled(ToggleButtonGroup)(({ theme }) => ({
 }));
 
 export const SummaryPanel = styled(Panel)(({ theme }) => ({
-  "& .MuiTableCell-root": {
-    padding: theme.spacing(1.25, 0.5),
-    borderColor: theme.palette.divider,
+  minWidth: 0,
+  "& .MuiDataGrid-root": { border: 0, backgroundColor: "transparent" },
+  "& .MuiDataGrid-columnHeaderTitle": {
+    whiteSpace: "normal",
     overflowWrap: "anywhere",
+    lineHeight: 1.3,
+    fontWeight: theme.typography.fontWeightBold,
   },
-  "& .MuiTableCell-head": { fontWeight: theme.typography.fontWeightBold },
-  "& .MuiTableBody-root .MuiTableRow-root:last-child .MuiTableCell-root": {
-    border: 0,
+  "& .MuiDataGrid-cell": {
+    display: "flex",
+    alignItems: "center",
+    whiteSpace: "normal",
+    lineHeight: 1.4,
   },
 }));
 

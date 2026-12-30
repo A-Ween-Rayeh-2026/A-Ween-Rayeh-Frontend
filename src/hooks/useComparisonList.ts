@@ -1,15 +1,11 @@
 import { useEffect, useState } from "react";
+import type { ComparisonListState } from "@/types/comparison";
 import { DIRECTORY_STATUS } from "@/constants/directory";
-
-type State<T> =
-  | { status: typeof DIRECTORY_STATUS.loading }
-  | { status: typeof DIRECTORY_STATUS.error }
-  | { status: typeof DIRECTORY_STATUS.ready; items: T[] };
 
 export function useComparisonList<T>(
   load: (signal: AbortSignal) => Promise<T[]>,
 ) {
-  const [state, setState] = useState<State<T>>({
+  const [state, setState] = useState<ComparisonListState<T>>({
     status: DIRECTORY_STATUS.loading,
   });
   const [attempt, setAttempt] = useState(0);
