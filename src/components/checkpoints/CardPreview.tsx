@@ -1,5 +1,7 @@
 "use client";
 
+import { useState } from "react";
+import PreviewDetails from "./PreviewDetails";
 import Container from "@mui/material/Container";
 import Link from "next/link";
 import Alert from "@mui/material/Alert";
@@ -13,6 +15,8 @@ import CheckpointCard from "./CheckpointCard";
 
 export default function CardPreview() {
   const { messages } = usePreferences();
+  const [selected, setSelected] = useState<number>();
+  const item = CHECKPOINT_EXAMPLES.find((example) => example.id === selected);
   return (
     <Container maxWidth="md" disableGutters>
       <Stack spacing={2}>
@@ -24,8 +28,16 @@ export default function CardPreview() {
           {messages.checkpoints}
         </Typography>
         {CHECKPOINT_EXAMPLES.map(({ id, ...sample }) => (
-          <CheckpointCard key={id} name={messages.sampleName(id)} {...sample} />
+          <CheckpointCard
+            onDetails={() => setSelected(id)}
+            key={id}
+            name={messages.sampleName(id)}
+            {...sample}
+          />
         ))}
+        {item && (
+          <PreviewDetails item={item} onClose={() => setSelected(undefined)} />
+        )}
         <Button component={Link} href={ROUTES.home}>
           {messages.backHome}
         </Button>
