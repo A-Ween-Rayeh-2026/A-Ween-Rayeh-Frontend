@@ -35,3 +35,5 @@ export type CheckpointListProps = {
 export type PlaceMarkProps = { slug: string };
 
 export type CityTileProps = { city?: CityEntry };
+
+export type CityErrorProps = { retry: () => void };
