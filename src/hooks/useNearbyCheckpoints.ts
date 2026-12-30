@@ -1,17 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import {
-  NEARBY_RADIUS_METERS,
-  NEARBY_STATE,
-  POSITION_OPTIONS,
-} from "@/constants/nearby";
+import { NEARBY_RADIUS_METERS, NEARBY_STATE } from "@/constants/nearby";
 import { getNearbyCheckpoints } from "@/services/nearbyCheckpoints";
 import type { NearbyState } from "@/types/nearby";
-
-function locationFailure(error: GeolocationPositionError) {
-  if (error.code === error.PERMISSION_DENIED) return NEARBY_STATE.denied;
-  if (error.code === error.TIMEOUT) return NEARBY_STATE.timeout;
-  return NEARBY_STATE.unavailable;
-}
+import { requestPosition } from "@/utils/requestPosition";
 
 export function useNearbyCheckpoints() {
   const [state, setState] = useState<NearbyState>({ phase: NEARBY_STATE.idle });
@@ -26,15 +17,6 @@ export function useNearbyCheckpoints() {
 
   function search() {
     request.current?.abort();
-    if (!window.isSecureContext) {
-      setState({ phase: NEARBY_STATE.insecure });
-      return;
-    }
-    if (!navigator.geolocation) {
-      setState({ phase: NEARBY_STATE.unsupported });
-      return;
-    }
-
     const controller = new AbortController();
     request.current = controller;
     const { signal } = controller;
@@ -57,17 +39,9 @@ export function useNearbyCheckpoints() {
     }
 
     setState({ phase: NEARBY_STATE.locating });
-    try {
-      navigator.geolocation.getCurrentPosition(
-        onPosition,
-        (error) => {
-          if (!signal.aborted) setState({ phase: locationFailure(error) });
-        },
-        POSITION_OPTIONS,
-      );
-    } catch {
-      setState({ phase: NEARBY_STATE.unavailable });
-    }
+    requestPosition(onPosition, (phase) => {
+      if (!signal.aborted) setState({ phase });
+    });
   }
 
   return { state, search, cancel };

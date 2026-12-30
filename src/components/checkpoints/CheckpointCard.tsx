@@ -10,6 +10,10 @@ import { cityHref } from "@/constants/directory";
 import { usePreferences } from "@/hooks/usePreferences";
 import type { CheckpointCardProps } from "@/types/checkpointCard";
 import { placeName } from "@/utils/directory";
+import NextLink from "next/link";
+import CampaignOutlined from "@mui/icons-material/CampaignOutlined";
+import { reportsHref } from "@/constants/navigation";
+import { REPORTS_ENABLED } from "@/constants/reports";
 import CheckpointDistance from "@/components/nearby/CheckpointDistance";
 import { Card, CityLink, CityLinks } from "./CheckpointCardStyles";
 import CheckpointDirection from "./CheckpointDirection";
@@ -18,6 +22,7 @@ export default function CheckpointCard({
   slug,
   name,
   distanceMeters,
+  reportSlug,
   cities,
   selectedCity,
   onDetails,
@@ -51,6 +56,17 @@ export default function CheckpointCard({
             </DirectoryRow>
             {distanceMeters != null && (
               <CheckpointDistance meters={distanceMeters} />
+            )}
+            {REPORTS_ENABLED && reportSlug && (
+              <Button
+                component={NextLink}
+                prefetch={false}
+                href={reportsHref(reportSlug)}
+                size="small"
+                startIcon={<CampaignOutlined />}
+              >
+                {messages.reports}
+              </Button>
             )}
             {!!cities?.length && (
               <CityLinks direction="row" useFlexGap>
