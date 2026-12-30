@@ -11,6 +11,7 @@ import {
   COPY_NOTICE_MS,
 } from "@/constants/directory";
 import { ROUTES } from "@/constants/navigation";
+import CompareLink from "@/components/comparison/CompareLink";
 import { useCopyLink } from "@/hooks/useCopyLink";
 import { usePreferences } from "@/hooks/usePreferences";
 import type { DirectoryProps } from "@/types/directory";
@@ -33,6 +34,7 @@ export default function DirectoryActions({
         >
           {messages.backHome}
         </Button>
+        {city && <CompareLink city={city.slug} />}
         <Button onClick={copyLink} startIcon={<LinkRounded />}>
           {messages.copyLink}
         </Button>

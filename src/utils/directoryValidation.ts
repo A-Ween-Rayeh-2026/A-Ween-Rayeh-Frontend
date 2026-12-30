@@ -28,7 +28,7 @@ function hasNames(place: CheckpointCity) {
   );
 }
 
-function validStatus(status: CheckpointStatus) {
+export function validStatus(status: CheckpointStatus) {
   if (!status) return false;
   const time = status.observed_at;
   const dated = typeof time === "string" && Number.isFinite(Date.parse(time));

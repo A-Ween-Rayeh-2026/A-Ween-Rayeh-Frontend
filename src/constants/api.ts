@@ -10,6 +10,7 @@ export const API_PATHS = {
   health: "/health",
   cities: "/cities",
   checkpoints: "/checkpoints",
+  roads: "/roads",
 } as const;
 
 export const KNOWN_CONDITIONS = [
