@@ -1,8 +1,7 @@
 "use client";
-
 import NotificationsNoneRounded from "@mui/icons-material/NotificationsNoneRounded";
 import Alert from "@mui/material/Alert";
-import Box from "@mui/material/Box";
+import Grid from "@mui/material/Grid";
 import Stack from "@mui/material/Stack";
 import Switch from "@mui/material/Switch";
 import Typography from "@mui/material/Typography";
@@ -26,17 +25,27 @@ export default function NotificationOptions() {
     <Panel variant="outlined">
       <Stack spacing={1.5}>
         <PanelTitle Icon={NotificationsNoneRounded} title={t.title} />
-        <OptionsGrid>
+        <OptionsGrid container columnSpacing={5}>
           {NOTIFICATION_GROUPS.map((group) => (
-            <Box key={group[0].key}>
+            <Grid key={group[0].key} size={{ xs: 12, md: 6 }}>
               {group.map((option) => {
                 const { key, Icon } = option;
                 const scheduled = "time" in option;
                 return (
-                  <OptionRow key={key}>
-                    <OptionLabel data-scheduled={scheduled || undefined}>
+                  <OptionRow
+                    key={key}
+                    container
+                    columnSpacing={1}
+                    rowSpacing={1}
+                  >
+                    <OptionLabel
+                      container
+                      size="grow"
+                      wrap="nowrap"
+                      columnSpacing={1.5}
+                    >
                       <Icon />
-                      <Box>
+                      <Grid size="grow">
                         <Typography
                           variant="subtitle1"
                           component="label"
@@ -49,7 +58,7 @@ export default function NotificationOptions() {
                             {t[option.hint]}
                           </Typography>
                         )}
-                      </Box>
+                      </Grid>
                     </OptionLabel>
                     <Switch
                       id={key}
@@ -68,7 +77,7 @@ export default function NotificationOptions() {
                   </OptionRow>
                 );
               })}
-            </Box>
+            </Grid>
           ))}
         </OptionsGrid>
         {error ? (
