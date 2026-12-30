@@ -1,12 +1,14 @@
 import { CONDITIONS } from "./conditions";
-import { NEARBY_RADIUS_METERS, METERS_PER_KM } from "./nearby";
+import { METERS_PER_KM } from "./nearby";
 
 export const REPORTS_ENABLED =
   process.env.NODE_ENV === "development" ||
   process.env.NEXT_PUBLIC_REPORTS_DEMO === "true";
 export const REPORT_TIME_ZONE = "Asia/Hebron";
 export const REPORTS_PAGE = "reports";
-export const REPORT_RADIUS_KM = NEARBY_RADIUS_METERS / METERS_PER_KM;
+export const REPORT_RADIUS_METERS = 1_500;
+export const MAX_REPORT_ACCURACY_METERS = 100;
+export const REPORT_RADIUS_KM = REPORT_RADIUS_METERS / METERS_PER_KM;
 export const MAX_DESCRIPTION_LENGTH = 300;
 export const PHOTO_FORMATS = ["image/jpeg", "image/png", "image/webp"];
 export const MAX_PHOTO_MB = 2;

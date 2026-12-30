@@ -22,14 +22,16 @@ export type ReportDirection =
   | (typeof CHECKPOINT_DIRECTIONS)[number]["key"]
   | (typeof ROAD_DIRECTIONS)[number];
 export type ReportStatus = (typeof KNOWN_CONDITIONS)[number];
-export type ReportDraft = {
-  direction: ReportDirection | null;
-  condition: ReportStatus | null;
+type ReportFields = {
   description: string;
   photo?: string;
   correctionOf?: string;
 };
-export type CommunityReport = ReportDraft & {
+export type ReportDraft = ReportFields & {
+  direction: ReportDirection | null;
+  condition: ReportStatus | null;
+};
+export type CommunityReport = ReportFields & {
   id: string;
   placeId: string;
   timestamp: number;

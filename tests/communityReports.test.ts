@@ -4,9 +4,9 @@ import { samplePlaces, sampleReports } from "@/data/reportExamples";
 import {
   EARTH_RADIUS_METERS,
   MAX_PHOTO_BYTES,
+  MAX_REPORT_ACCURACY_METERS,
   REPORT_WINDOW_MS,
 } from "@/constants/reports";
-import { NEARBY_RADIUS_METERS } from "@/constants/nearby";
 import { submitMockReport, validateReport } from "@/services/mockReports";
 import { validPhotoFile } from "@/utils/reportPhoto";
 import { distanceMeters, proximityError } from "@/utils/reportDistance";
@@ -58,10 +58,22 @@ test("fails closed for missing, invalid and imprecise checkpoint coordinates", (
       error: "unavailable",
     });
   }
-  for (const accuracy of [-1, NaN, NEARBY_RADIUS_METERS + 1])
+  for (const accuracy of [-1, NaN, MAX_REPORT_ACCURACY_METERS + 1])
     assert.deepEqual(submitMockReport(input, { ...coords, accuracy }), {
       error: "lowAccuracy",
     });
+});
+test("GPS uncertainty is independent of the 1.5 km reporting radius", () => {
+  const accuracy = MAX_REPORT_ACCURACY_METERS;
+  assert.equal(proximityError(coords, { ...coords, accuracy }), undefined);
+  assert.equal(
+    proximityError(coords, { ...coords, accuracy: accuracy + 1 }),
+    "lowAccuracy",
+  );
+  assert.equal(
+    proximityError(coords, { ...coords, latitude: 0, accuracy: 1 }),
+    "tooFar",
+  );
 });
 test("roads accept a destination without location, never a checkpoint direction", () => {
   const source = { ...input, place: road };
