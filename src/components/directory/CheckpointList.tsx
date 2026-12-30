@@ -25,6 +25,7 @@ export default function CheckpointList({
           slug={item.slug}
           entering={item.entering}
           leaving={item.leaving}
+          distanceMeters={item.distance_meters}
         />
       ))}
       {slug && <CheckpointDetails slug={slug} onClose={() => setSlug("")} />}
