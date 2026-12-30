@@ -5,19 +5,19 @@ import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import PanelTitle from "@/components/layout/PanelTitle";
 import { allCheckpointsHref, cityHref } from "@/constants/directory";
-import { checkpoints } from "@/data/directory";
 import { usePreferences } from "@/hooks/usePreferences";
 import { placeName } from "@/utils/directory";
 import type { CityGridProps, CityTileProps } from "@/types/directory";
 import { DirectoryRow, ResultCount, Tile } from "./DirectoryStyles";
 import CityMark from "./CityMark";
 
-function CityTile({ city }: CityTileProps) {
+function CityTile({ city, count }: CityTileProps) {
   const { messages, locale } = usePreferences();
 
   return (
     <Grid size={{ xs: 6, sm: 4 }}>
       <Tile
+        prefetch={false}
         href={city ? cityHref(city.slug) : allCheckpointsHref}
         data-all={city ? undefined : ""}
       >
@@ -30,7 +30,7 @@ function CityTile({ city }: CityTileProps) {
             color={city ? "text.secondary" : "inherit"}
             component="small"
           >
-            {messages.checkpointCount(city?.count ?? checkpoints.length)}
+            {messages.checkpointCount(count)}
           </Typography>
         </Stack>
         {city ? (
@@ -43,7 +43,7 @@ function CityTile({ city }: CityTileProps) {
   );
 }
 
-export default function CityGrid({ cities, showAll }: CityGridProps) {
+export default function CityGrid({ cities, showAll, total }: CityGridProps) {
   const { messages } = usePreferences();
   return (
     <Stack spacing={2}>
@@ -53,9 +53,9 @@ export default function CityGrid({ cities, showAll }: CityGridProps) {
       </DirectoryRow>
       <Grid container spacing={{ xs: 1.25, sm: 1.5 }}>
         {cities.map((city) => (
-          <CityTile key={city.slug} city={city} />
+          <CityTile key={city.slug} city={city} count={city.count} />
         ))}
-        {showAll && <CityTile />}
+        {showAll && <CityTile count={total} />}
       </Grid>
     </Stack>
   );

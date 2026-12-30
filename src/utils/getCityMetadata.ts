@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
 import { getPreferences } from "@/app/getPreferences";
-import { findCity } from "@/data/directory";
 import { messages } from "@/i18n";
-import { placeName } from "@/utils/directory";
+import { loadCity } from "./loadCity";
+import { placeName } from "./directory";
 
 export async function getCityMetadata({
   params,
 }: PageProps<"/cities/[slug]">): Promise<Metadata> {
   const [{ slug }, { locale }] = await Promise.all([params, getPreferences()]);
-  const city = findCity(slug);
+  const city = await loadCity(slug);
   const t = messages[locale];
+  if (city === undefined) return { title: t.cityError };
   if (!city) return { title: t.cityNotFound };
 
   const name = placeName(city, locale);

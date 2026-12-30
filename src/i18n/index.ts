@@ -26,6 +26,8 @@ function formatMessages(dictionary: typeof ar | typeof en) {
       dictionary.cityTitle.replace("{name}", () => name),
     cityDescription: (name: string) =>
       dictionary.cityDescription.replace("{name}", () => name),
+    sampleName: (number: number) =>
+      dictionary.sampleName.replace("{number}", String(number)),
   };
 }
 

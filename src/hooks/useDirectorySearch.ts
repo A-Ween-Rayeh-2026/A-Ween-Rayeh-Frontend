@@ -1,21 +1,35 @@
 import { useState } from "react";
-import { checkpoints, cities } from "@/data/directory";
+import { DIRECTORY_STATUS } from "@/constants/directory";
 import { normalizeSearch, searchPlaces } from "@/utils/directory";
 import type { DirectoryProps } from "@/types/directory";
+import { useDirectory } from "./useDirectory";
 import { usePreferences } from "./usePreferences";
 
 export function useDirectorySearch({ city, allCheckpoints }: DirectoryProps) {
   const { locale } = usePreferences();
   const [query, setQuery] = useState("");
+  const { state, refresh } = useDirectory({
+    citySlug: city?.slug,
+    allCheckpoints,
+  });
+  const data = state.status === DIRECTORY_STATUS.ready ? state.data : undefined;
   const term = normalizeSearch(query);
   const listOnly = Boolean(city || allCheckpoints);
-  const locations = city
-    ? checkpoints.filter((item) => item.cities.includes(city.slug))
-    : checkpoints;
-
-  const matchedCities = listOnly ? [] : searchPlaces(cities, term, locale);
+  const matchedCities = data ? searchPlaces(data.cities, term, locale) : [];
   const matchedCheckpoints =
-    listOnly || term ? searchPlaces(locations, term, locale) : [];
+    data && (listOnly || term || !data.cities.length)
+      ? searchPlaces(data.checkpoints, term, locale)
+      : [];
 
-  return { query, setQuery, term, listOnly, matchedCities, matchedCheckpoints };
+  return {
+    query,
+    setQuery,
+    term,
+    listOnly,
+    matchedCities,
+    matchedCheckpoints,
+    status: state.status,
+    refresh,
+    total: data?.checkpoints.length ?? 0,
+  };
 }
