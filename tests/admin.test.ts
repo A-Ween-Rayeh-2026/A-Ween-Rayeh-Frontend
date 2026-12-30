@@ -21,7 +21,7 @@ test("a missing cookie never starts a session check", async (ctx) => {
 test("checks the cookie with the backend without returning the token", async (ctx) => {
   const get = ctx.mock.method(apiClient, "get", async () => ({
     data: {
-      admin: { email: "test@example.com" },
+      user: { email: "test@example.com", role: "admin" },
       expires_at: "2099-01-01T00:00:00Z",
     },
   }));
@@ -31,8 +31,19 @@ test("checks the cookie with the backend without returning the token", async (ct
   });
   assert.deepEqual(get.mock.calls[0].arguments, [
     "/sessions/current",
-    { headers: { Cookie: "admin_session=example" }, maxRedirects: 0 },
+    { headers: { Cookie: "session=example" }, maxRedirects: 0 },
   ]);
+});
+test("a missing or non-admin role cannot open the dashboard", async (ctx) => {
+  const roles = [undefined, "viewer"];
+  ctx.mock.method(apiClient, "get", async () => ({
+    data: {
+      user: { email: "test@example.com", role: roles.shift() },
+      expires_at: "2099-01-01T00:00:00Z",
+    },
+  }));
+  assert.equal((await verifyAdminSession("example")).state, "guest");
+  assert.equal((await verifyAdminSession("example")).state, "guest");
 });
 test("invalid, disabled, expired or unverifiable sessions do not grant access", async (ctx) => {
   const answers = [401, 403, 503, 0, 1];
@@ -43,7 +54,7 @@ test("invalid, disabled, expired or unverifiable sessions do not grant access", 
       data: status
         ? {}
         : {
-            admin: { email: "test@example.com" },
+            user: { email: "test@example.com", role: "admin" },
             expires_at: "2000-01-01T00:00:00Z",
           },
     };

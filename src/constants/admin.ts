@@ -1,6 +1,7 @@
 export const ADMIN_HOME = "/admin";
 export const ADMIN_LOGIN = "/admin/login";
-export const SESSION_COOKIE = "admin_session";
+export const SESSION_COOKIE = "session";
+export const ADMIN_ROLE = "admin";
 export const SESSIONS = "/sessions";
 export const CURRENT_SESSION = SESSIONS + "/current";
 
